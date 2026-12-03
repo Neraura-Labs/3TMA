@@ -16,6 +16,23 @@ body:after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;backg
 .ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,#241016 0,transparent 45%),linear-gradient(180deg,#08090d 0%,#09090d 48%,#030407 100%)}
 .ambient:before{content:"";position:absolute;left:50%;top:-20%;width:min(70vw,700px);height:120%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#17151b 48%,#17151b 52%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.36;filter:blur(24px)}
 .ambient:after{content:"";position:absolute;left:50%;bottom:-20%;width:1px;height:100%;background:#b21a31;box-shadow:0 0 55px 22px #8d1027;opacity:.13}
+
+/* SIGNAL LOST — rare, irregular analog transmission failures */
+.signal:before{will-change:transform}
+.signal:after{will-change:opacity}
+body.signal-drop .signal{opacity:1;filter:contrast(2.2) brightness(1.4)}
+body.signal-drop .ambient{filter:brightness(.35) contrast(1.8)}
+body.signal-drop .screen{animation:signalTear .16s steps(2) 5}
+body.signal-blackout:before,body.signal-blackout:after{opacity:0!important}
+body.signal-blackout .screen,body.signal-blackout .ambient,body.signal-blackout .signal,body.signal-blackout .noise{opacity:0!important}
+body.signal-white .signal{background:#e7e7e7;opacity:.96;mix-blend-mode:normal}
+body.signal-white .ambient{filter:brightness(3)}
+.signal-message{position:fixed;z-index:10;left:50%;top:16%;transform:translate(-50%,-50%);font:700 clamp(19px,5vw,34px)/1.2 'Courier New',monospace;letter-spacing:.22em;color:#eee;text-shadow:2px 0 #8d1027,-2px 0 #24516b;opacity:0;pointer-events:none;white-space:nowrap}
+body.signal-text .signal-message{animation:signalText .85s steps(2) both}
+@keyframes signalTear{0%{transform:translate(0)}20%{transform:translate(-12px,2px) skewX(2deg)}40%{transform:translate(8px,-3px) skewX(-3deg)}60%{transform:translate(-5px,1px)}80%{transform:translate(11px,-2px)}100%{transform:translate(0)}}
+@keyframes signalText{0%{opacity:0;clip-path:inset(45% 0 45% 0);transform:translate(-50%,-50%) skewX(12deg)}12%,28%{opacity:1;clip-path:inset(0);transform:translate(-50%,-50%) skewX(-5deg)}29%,43%{opacity:0}44%,70%{opacity:.9;clip-path:inset(10% 0 20% 0)}100%{opacity:0;clip-path:inset(50% 0 50% 0)}}
+@media(prefers-reduced-motion:reduce){body.signal-drop .screen{animation:none}}
+
 .signal{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.52;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(210,220,230,.055) 3px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.018) 18px,transparent 19px);animation:signalDrift .19s steps(3) infinite}
 .signal:before{content:"";position:absolute;inset:-20%;background:repeating-radial-gradient(ellipse at 40% 50%,rgba(255,255,255,.16) 0 1px,transparent 1px 3px);opacity:.25;transform:translate3d(0,0,0);animation:snowShift .12s steps(2) infinite}
 .signal:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 18%,rgba(255,255,255,.13) 19%,transparent 20% 48%,rgba(255,255,255,.08) 49%,transparent 51%),linear-gradient(90deg,transparent 0 12%,rgba(255,255,255,.08) 13%,transparent 14% 78%,rgba(255,255,255,.06) 79%,transparent 80%);opacity:0;animation:signalFlicker 3.7s steps(1) infinite}
@@ -53,7 +70,7 @@ body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.3
 </style>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="signal-message" aria-hidden="true">NO SIGNAL</div>
 <audio id="jumpAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/72cf5a17-79a7-4d15-9f68-40743b9449ab.wav"></audio>
 <audio id="voiceAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/584bdb56-47a6-4fb2-806a-b1d7709e0ebb.wav"></audio>
 <main class="screen" id="intro"><section class="card">
@@ -80,6 +97,22 @@ body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.3
 function show(id){screens.forEach(name=>$(name).classList.toggle('hidden',name!==id))}
 function play(id){const a=$(id);if(!a)return;a.pause();a.currentTime=0;a.volume=.92;const p=a.play();if(p&&p.catch)p.catch(()=>{})}
 function speakEscape(){play('voiceAudio')}
+function signalGlitch(){
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced)return;
+ const delay=5200+Math.random()*7200;
+ setTimeout(()=>{
+  if(document.hidden){signalGlitch();return}
+  const body=document.body;
+  body.classList.add('signal-drop');
+  setTimeout(()=>body.classList.add('signal-text'),180);
+  setTimeout(()=>body.classList.add('signal-blackout'),720);
+  setTimeout(()=>{body.classList.remove('signal-blackout');body.classList.add('signal-white')},900);
+  setTimeout(()=>body.classList.remove('signal-white'),980);
+  setTimeout(()=>{body.classList.remove('signal-drop','signal-text');signalGlitch()},1550+Math.random()*500);
+ },delay);
+}
+signalGlitch();
 $('start').addEventListener('click',()=>{if(started)return;started=true;$('start').disabled=true;$('start').textContent='...';setTimeout(()=>{document.body.classList.add('glitch');$('shock').classList.add('show');play('jumpAudio');setTimeout(()=>{$('shock').classList.remove('show');document.body.classList.remove('glitch');show('question')},1600)},900)});
 $('accept').addEventListener('click',()=>show('next'));
 $('refuse').addEventListener('click',()=>{show('ending');play('jumpAudio');setTimeout(speakEscape,1050)});
