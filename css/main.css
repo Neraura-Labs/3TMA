@@ -131,3 +131,123 @@ button{font:inherit}
 .scene-door.is-recovered .hall-light{animation:lightFail .45s infinite}
 .scene-door.is-recovered .door-heading-glitch{color:#c6a9af;text-shadow:2px 0 #a11b35,-2px 0 #31505a}
 @media(max-width:520px){.peephole-ring{width:65vw}.door-shadow{height:34vh}}
+
+
+/* CHAPTER 01 — explorable apartment */
+.scene-chapter{padding:clamp(10px,2.5vw,28px);align-items:stretch}
+.chapter-shell{position:relative;width:min(100%,1100px);max-height:94svh;padding:clamp(14px,2.2vw,26px);overflow:auto;border-color:#33282b;background:#070708f2}
+.chapter-shell .chapter-kicker{margin-bottom:12px}
+.chapter-intro,.chapter-ending{min-height:68svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.intro-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 4px),radial-gradient(ellipse at center,#261015 0,#090809 58%,#030304 100%);animation:introFlicker 7s infinite}
+@keyframes introFlicker{0%,94%,100%{opacity:1}95%{opacity:.55}96%{opacity:.9}97%{opacity:.35}}
+.intro-time,.intro-foot,.intro-small,.chapter-intro h1,.chapter-intro p,.chapter-intro button{position:relative;z-index:1}
+.intro-time{font:10px "Courier New";letter-spacing:.2em;color:#8c747a;direction:ltr}
+.chapter-intro h1{font-size:clamp(40px,9vw,82px);margin:20px 0 4px;color:#eee4e5;text-shadow:0 0 35px #8c172c50}
+.chapter-intro p{margin:5px 0;color:#c5b9bd}
+.chapter-intro .intro-small{max-width:430px;font-size:12px;color:#84787d;line-height:2;margin:18px auto 28px}
+.intro-foot{font-size:10px;color:#66595e;margin-top:28px;letter-spacing:.1em}
+.room-primary,.room-secondary{font:inherit!important;padding:11px 22px!important;border:1px solid #75404b!important;background:#1c0d12!important;color:#f1e8e9!important;cursor:pointer}
+.room-secondary{background:transparent!important;border-color:#4b3c40!important;color:#b8a9ad!important}
+.room-topline{display:flex;justify-content:space-between;align-items:center;color:#a99da1;font-size:11px;border-bottom:1px solid #ffffff13;padding:2px 2px 10px}
+.room-clock{font:11px "Courier New";direction:ltr;color:#776a70}
+.room-status{display:flex;align-items:center;gap:9px;margin:11px 0;color:#9b8e93;font-size:11px}
+.room-status i{width:6px;height:6px;background:#8c2034;border-radius:50%;box-shadow:0 0 10px #a3213a}
+.apartment-scene{height:min(57svh,570px);min-height:330px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#0a090b,#111014 65%,#080809);border:1px solid #30262a;box-shadow:inset 0 0 90px #000}
+.room-back-wall{position:absolute;inset:0 13% 24%;background:linear-gradient(180deg,#252024,#171417 65%,#100e10);box-shadow:inset 0 -22px 35px #0008}
+.wall-paper{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 78px,#ffffff04 79px,#0002 81px),repeating-linear-gradient(0deg,transparent 0 56px,#ffffff03 57px,#0002 59px)}
+.wall-stain{position:absolute;left:42%;top:17%;width:28%;height:55%;background:radial-gradient(ellipse,#050405aa,transparent 70%);filter:blur(15px)}
+.wall-writing{position:absolute;left:48%;top:32%;font-size:clamp(22px,4vw,38px);letter-spacing:.35em;color:#4d4145;transform:rotate(-4deg);text-shadow:1px 1px #080708}
+.wall-frame{position:absolute;right:12%;top:15%;width:13%;height:34%;border:8px solid #211a1d;background:linear-gradient(145deg,#09090a,#242024);box-shadow:0 8px 20px #000}
+.room-left-wall,.room-right-wall{position:absolute;z-index:2;top:0;bottom:0;width:15%;background:linear-gradient(90deg,#070708,#201a1d)}
+.room-left-wall{left:0;clip-path:polygon(0 0,100% 7%,100% 100%,0 100%)}
+.room-right-wall{right:0;clip-path:polygon(0 7%,100% 0,100% 100%,0 100%)}
+.room-ceiling{position:absolute;z-index:3;top:0;left:12%;right:12%;height:13%;background:linear-gradient(#080809,#211b1e);clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+.room-floor{position:absolute;z-index:3;bottom:0;left:0;right:0;height:26%;background:repeating-linear-gradient(90deg,#100e10 0 65px,#191518 66px 68px),linear-gradient(#1a1518,#080809);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);box-shadow:inset 0 20px 40px #000}
+.room-window{position:absolute;z-index:1;left:19%;top:17%;width:16%;height:31%;border:7px solid #241d20;background:#050608;box-shadow:0 0 24px #050507}
+.window-glass{position:absolute;inset:0;background:linear-gradient(110deg,#0b1117,#101116 45%,#050608);border:2px solid #080809}
+.window-curtain{position:absolute;inset:-4px -10px;background:linear-gradient(90deg,#161115 0 17%,transparent 19% 82%,#171216 84%);opacity:.9}
+.room-door-object{position:absolute;z-index:4;right:18%;top:15%;height:59%;width:16%;background:linear-gradient(90deg,#100c0e,#292024 48%,#0b090a);border:7px solid #302428;box-shadow:inset 0 0 35px #000,0 0 28px #000}
+.door-number{position:absolute;top:12%;left:50%;transform:translateX(-50%);font:12px "Courier New";color:#8d7478}
+.door-knob{position:absolute;left:18%;top:52%;width:8px;height:8px;border-radius:50%;background:#87736d;box-shadow:0 0 8px #b29a8c}
+.room-desk{position:absolute;z-index:5;left:34%;bottom:22%;width:27%;height:22%}
+.desk-top{position:absolute;top:0;left:0;right:0;height:18%;background:linear-gradient(#59443a,#241b19);border:1px solid #70574b;box-shadow:0 8px 16px #000}
+.desk-drawer{position:absolute;top:22%;left:18%;width:64%;height:36%;background:linear-gradient(#352923,#1c1716);border:1px solid #49352e}
+.desk-drawer:after{content:"";position:absolute;left:45%;top:40%;width:10%;height:4px;background:#8a7563}
+.desk-leg{position:absolute;top:55%;bottom:-50%;width:8%;background:#211917}
+.desk-leg.one{left:8%}.desk-leg.two{right:8%}
+.room-chair{position:absolute;z-index:4;left:43%;bottom:18%;width:12%;height:19%;border:8px solid #1a1416;border-bottom:0;border-radius:25px 25px 0 0;filter:drop-shadow(0 5px 8px #000)}
+.room-lamp{position:absolute;z-index:5;left:56%;bottom:43%;width:2px;height:22%;background:#332b2c}
+.room-lamp:before{content:"";position:absolute;top:-7px;left:-18px;width:38px;height:19px;background:#3b3031;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);box-shadow:0 0 30px #b58a6433}
+.room-tv{position:absolute;z-index:5;right:38%;top:19%;width:15%;height:18%;padding:7px;background:#080809;border:5px solid #282226;box-shadow:0 5px 20px #000}
+.tv-screen{width:100%;height:100%;display:grid;place-items:center;background:repeating-linear-gradient(0deg,#07080a 0 2px,#121417 3px);color:#5e6467;font:8px "Courier New";letter-spacing:.1em}
+.tv-led{position:absolute;bottom:2px;left:50%;width:3px;height:3px;border-radius:50%;background:#9c1e35;box-shadow:0 0 8px #b21d39}
+.room-mirror{position:absolute;z-index:5;left:17%;bottom:26%;width:9%;height:26%;border:5px solid #3b3032;background:linear-gradient(120deg,#11161a,#252327 45%,#08090a);box-shadow:0 0 20px #000}
+.mirror-reflection{position:absolute;inset:12%;background:linear-gradient(90deg,transparent,#09090b 48%,transparent);opacity:.7}
+.room-phone{position:absolute;z-index:6;left:38%;bottom:42%;width:30px;height:17px;border-radius:4px;background:#09090a;border:1px solid #77706b;transform:rotate(-8deg);box-shadow:0 0 12px #000}
+.room-phone:after{content:"";position:absolute;left:40%;top:35%;width:5px;height:3px;background:#8b2335;box-shadow:0 0 8px #b3223a}
+.room-tape{position:absolute;z-index:6;left:53%;bottom:43%;width:37px;height:26px;background:#171416;border:1px solid #65504a;box-shadow:0 2px 7px #000}
+.room-tape:before,.room-tape:after{content:"";position:absolute;top:7px;width:7px;height:7px;border:1px solid #82716a;border-radius:50%}
+.room-tape:before{left:5px}.room-tape:after{right:5px}
+.room-shadow{position:absolute;z-index:6;right:21%;top:20%;height:60%;width:12%;opacity:0;background:radial-gradient(ellipse at 50% 15%,#010101 0 15%,transparent 17%),linear-gradient(90deg,transparent,#010101 20% 80%,transparent);filter:blur(7px);pointer-events:none}
+.room-hotspot{position:absolute;z-index:9;border:1px solid #ffffff08!important;background:#ffffff01!important;padding:0!important;margin:0!important;cursor:pointer;min-width:0;transition:background .2s,border-color .2s}
+.room-hotspot span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding:3px 7px;background:#050506c9;color:#c4b7bc;font-size:9px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.room-hotspot:hover,.room-hotspot:focus-visible{background:#ffffff0c!important;border-color:#9d6975!important;outline:0}
+.room-hotspot:hover span,.room-hotspot:focus-visible span{opacity:1}
+.room-hotspot.found:after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#9c233b;box-shadow:0 0 8px #b52a45}
+.hs-phone{left:36%;bottom:37%;width:8%;height:11%}
+.hs-wall{left:45%;top:27%;width:13%;height:27%}
+.hs-drawer{left:39%;bottom:29%;width:18%;height:12%}
+.hs-tape{left:50%;bottom:38%;width:10%;height:11%}
+.hs-camera{right:37%;top:17%;width:17%;height:22%}
+.hs-mirror{left:16%;bottom:25%;width:11%;height:28%}
+.hs-door{right:17%;top:14%;width:18%;height:61%}
+.room-bottom{display:flex;align-items:center;gap:12px;min-height:48px;padding-top:10px;color:#8f858a;font-size:10px}
+.evidence-count{white-space:nowrap}.evidence-count span{color:#c7a5ad;font:12px "Courier New"}
+.room-inventory{display:flex;gap:5px;flex:1;overflow:hidden;white-space:nowrap}
+.room-inventory span{padding:3px 7px;border-right:1px solid #54343e;color:#a99ba0}
+.room-journal{margin:0!important;padding:7px 10px!important;font-size:10px!important;background:transparent!important;border-color:#49383d!important;white-space:nowrap}
+.room-modal{position:absolute;z-index:30;inset:0;display:grid;place-items:center;padding:14px;background:#000b;backdrop-filter:blur(5px)}
+.room-modal-card{position:relative;width:min(100%,470px);max-height:85%;overflow:auto;padding:30px 24px 22px;border:1px solid #594048;background:linear-gradient(145deg,#171115,#080708 75%);box-shadow:0 20px 80px #000;text-align:right;animation:modalIn .25s ease both}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;left:12px;top:8px;border:0!important;background:transparent!important;color:#a99ba0!important;font-size:24px!important;padding:0 7px!important}
+.room-modal-kicker{font:9px "Courier New";letter-spacing:.17em;color:#966b76;direction:ltr;text-align:left}
+.room-modal-card h2{margin:12px 0;font-size:25px;color:#eee4e6}
+.room-modal-body{font-size:13px;line-height:2.2;color:#bfb3b7}
+.clue-digit{font:36px "Courier New";color:#d4b2b8;text-align:center;margin:12px}
+.clue-note{padding:8px 12px;border-right:2px solid #8c263b;background:#160d11;color:#d5c6ca}
+.room-danger{color:#d57b88;font-size:11px}
+.room-code-form{margin-top:20px}
+.room-code-form input{width:100%;background:#080809!important;border:1px solid #59414a!important;color:#fff!important;text-align:center;letter-spacing:.6em;font:24px "Courier New"!important;padding:12px!important}
+.code-error{color:#d47c89;font-size:11px;min-height:20px}
+.journal-list{padding-right:18px}
+.journal-list li{margin:10px 0}
+.journal-list b,.journal-list span{display:block}
+.journal-list span{font-size:11px;color:#8f8388}
+.camera-glitch .tv-screen{animation:tvGlitch .13s steps(2) 8}
+.camera-glitch .room-shadow{opacity:.9;animation:presenceHold 1.2s ease both}
+@keyframes tvGlitch{50%{transform:translateX(3px);filter:invert(1)}}
+.apartment-scene.door-open .room-door-object{transform:perspective(400px) rotateY(-32deg);transform-origin:right;transition:transform 1.2s}
+.room-whisper{position:absolute;z-index:20;left:10%;right:10%;bottom:15%;text-align:center;color:#d8c5ca;font-size:13px;text-shadow:0 2px 15px #000;opacity:0;pointer-events:none}
+.room-whisper.show{animation:whisperIn 3.8s ease both}
+@keyframes whisperIn{0%{opacity:0;transform:translateY(5px)}15%,70%{opacity:1;transform:none}100%{opacity:0}}
+.chapter-ending{min-height:70svh}
+.ending-mark{font:clamp(65px,15vw,120px) "Courier New";color:#4b202a;text-shadow:0 0 35px #8e183255}
+.ending-label,.ending-small{font:10px "Courier New";letter-spacing:.2em;color:#8d737a!important}
+.chapter-ending h1{font-size:clamp(24px,5vw,40px);margin:12px 0}
+.chapter-ending>p:not(.ending-label):not(.ending-small){max-width:490px;line-height:2.2;color:#b8aeb2}
+.ending-divider{width:80px;height:1px;background:#713b47;margin:24px}
+@media(max-width:600px){
+ .scene-chapter{padding:6px}
+ .chapter-shell{max-height:97svh;padding:12px}
+ .apartment-scene{height:56svh;min-height:300px}
+ .room-back-wall{left:8%;right:8%}
+ .room-left-wall,.room-right-wall{width:10%}
+ .room-door-object{right:12%;width:20%}
+ .hs-door{right:10%;width:23%}
+ .room-desk{left:29%;width:34%}
+ .room-tv{right:34%;width:20%}
+ .room-bottom{gap:6px;flex-wrap:wrap}
+ .room-inventory{order:3;flex-basis:100%;height:18px}
+ .room-modal-card{padding:28px 17px 18px}
+}
+@media(prefers-reduced-motion:reduce){.intro-noise,.camera-glitch .tv-screen,.room-shadow{animation:none!important}}
