@@ -32,7 +32,7 @@
     function renderRoom(){
       const found = ["phone","wall","drawer","tape","camera","mirror"].filter(discovered).length;
       root.innerHTML = '<div class="room-topline"><span>الشقة 13 / غرفة المعيشة</span><span class="room-clock" id="room-clock">03:21:08</span></div>'+
-      '<div class="room-status"><i></i><span id="room-status-text">استكشف المكان. دور على أي حاجة تفسر اللي بيحصل.</span></div>'+
+      '<div class="room-status"><i></i><span id="room-status-text">دوس على العلامات اللي فوق الحاجات في الأوضة وافحصها واحدة واحدة.</span></div>'+
       '<div class="apartment-scene" id="apartment-scene">'+
         '<div class="room-back-wall"><div class="wall-paper"></div><div class="wall-stain"></div><div class="wall-writing">٤ ؟ ؟</div><div class="wall-frame"></div></div>'+
         '<div class="room-left-wall"></div><div class="room-right-wall"></div>'+
@@ -128,7 +128,7 @@
       event.preventDefault();
       const input=event.target.elements.code, error=$(".code-error",root);
       if(input.value.trim()==="417"){
-        solved=true;memory.flag("chapter01-solved");memory.choose("chapter01-code","417");
+        solved=true;memory.flag("chapter01_solved");memory.choose("chapter01-code","417");
         closeModal();setStatus("الباب اتفتح... ومفيش صوت جاي من الناحية التانية.");
         const scene=$("#apartment-scene",root);scene.classList.add("door-open");
         play("effects","door",{volume:.75});whisper("الهواء اللي طلع من ورا الباب كان ساقع.");
