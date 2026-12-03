@@ -18,8 +18,9 @@
     if (result && result.catch) result.catch(() => {});
   }
   function speakEscape() {
+    const face = document.querySelector(".signal-face");
     document.body.classList.remove("signal-face-show");
-    void $("signal-face").offsetWidth;
+    if (face) void face.offsetWidth;
     document.body.classList.add("signal-face-show");
     play("voiceAudio");
     setTimeout(() => document.body.classList.remove("signal-face-show"), 3400);
@@ -39,20 +40,20 @@
       signalGlitch();
     }, delay);
   }
-  function introHaunting() {
+  function introHaunting(first = true) {
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    const wait = 4200 + Math.random() * 5200;
+    const wait = first ? 1900 : 5200 + Math.random() * 4200;
     setTimeout(() => {
       if (!$("intro").classList.contains("hidden") && !document.hidden) {
-        const presence = Math.random() > .32;
+        const presence = first || Math.random() > .28;
         const cls = presence ? "intro-presence-show" : "intro-warning-show";
         document.body.classList.remove("intro-presence-show", "intro-warning-show");
         void document.body.offsetWidth;
         document.body.classList.add(cls);
-        setTimeout(() => document.body.classList.remove(cls), presence ? 1050 : 1300);
+        setTimeout(() => document.body.classList.remove(cls), presence ? 1700 : 1300);
       }
-      introHaunting();
+      introHaunting(false);
     }, wait);
   }
 
