@@ -27,6 +27,21 @@ body.signal-blackout:before,body.signal-blackout:after{opacity:0!important}
 body.signal-blackout .screen,body.signal-blackout .ambient,body.signal-blackout .signal,body.signal-blackout .noise{opacity:0!important}
 body.signal-white .signal{background:#e7e7e7;opacity:.96;mix-blend-mode:normal}
 body.signal-white .ambient{filter:brightness(3)}
+
+.signal-face{position:fixed;z-index:6;left:50%;top:50%;width:min(58vw,330px);height:min(72vh,430px);transform:translate(-50%,-46%) scale(.88);opacity:0;pointer-events:none;filter:grayscale(1) contrast(2.1) blur(.35px);background:
+radial-gradient(ellipse at 50% 22%,rgba(220,220,220,.32) 0 2%,transparent 20%),
+radial-gradient(ellipse at 34% 43%,rgba(0,0,0,.98) 0 5%,transparent 10%),
+radial-gradient(ellipse at 67% 43%,rgba(0,0,0,.98) 0 5%,transparent 10%),
+radial-gradient(ellipse at 50% 61%,rgba(0,0,0,.96) 0 3%,transparent 7%),
+radial-gradient(ellipse at 50% 76%,rgba(0,0,0,.98) 0 12%,transparent 18%),
+radial-gradient(ellipse at 50% 48%,rgba(170,165,165,.46) 0 22%,rgba(40,38,42,.36) 42%,transparent 68%);
+-webkit-mask-image:radial-gradient(ellipse at center,#000 0 42%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 0 42%,transparent 74%)}
+.signal-face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.22) 4px,transparent 5px);mix-blend-mode:screen;opacity:.8}
+.signal-face:after{content:"";position:absolute;inset:8% 15%;background:linear-gradient(90deg,transparent 0 28%,rgba(255,255,255,.16) 45%,transparent 65%);filter:blur(12px);transform:skewY(-8deg)}
+body.signal-face-show .signal-face{animation:faceIn .92s steps(5) both}
+@keyframes faceIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.7) skewX(8deg);filter:grayscale(1) contrast(3) blur(5px)}18%{opacity:.82;transform:translate(-48%,-47%) scale(1.03) skewX(-4deg);filter:grayscale(1) contrast(2.5) blur(0)}25%{opacity:.08}38%{opacity:.72;transform:translate(-51%,-45%) scale(.96)}54%{opacity:.22}67%{opacity:.9;transform:translate(-50%,-46%) scale(1.02)}100%{opacity:0;transform:translate(-50%,-46%) scale(1.08);filter:grayscale(1) contrast(3) blur(3px)}}
+@media(prefers-reduced-motion:reduce){body.signal-face-show .signal-face{animation:none;opacity:0}}
+
 .signal-message{position:fixed;z-index:10;left:50%;top:16%;transform:translate(-50%,-50%);font:700 clamp(19px,5vw,34px)/1.2 'Courier New',monospace;letter-spacing:.22em;color:#eee;text-shadow:2px 0 #8d1027,-2px 0 #24516b;opacity:0;pointer-events:none;white-space:nowrap}
 body.signal-text .signal-message{animation:signalText .85s steps(2) both}
 @keyframes signalTear{0%{transform:translate(0)}20%{transform:translate(-12px,2px) skewX(2deg)}40%{transform:translate(8px,-3px) skewX(-3deg)}60%{transform:translate(-5px,1px)}80%{transform:translate(11px,-2px)}100%{transform:translate(0)}}
@@ -70,7 +85,7 @@ body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.3
 </style>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="signal-message" aria-hidden="true">NO SIGNAL</div>
+<div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="signal-message" aria-hidden="true">NO SIGNAL</div><div class="signal-face" aria-hidden="true"></div>
 <audio id="jumpAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/72cf5a17-79a7-4d15-9f68-40743b9449ab.wav"></audio>
 <audio id="voiceAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/584bdb56-47a6-4fb2-806a-b1d7709e0ebb.wav"></audio>
 <main class="screen" id="intro"><section class="card">
@@ -105,11 +120,12 @@ function signalGlitch(){
   if(document.hidden){signalGlitch();return}
   const body=document.body;
   body.classList.add('signal-drop');
+  setTimeout(()=>{body.classList.add('signal-face-show');},90+Math.random()*160);
   setTimeout(()=>body.classList.add('signal-text'),180);
   setTimeout(()=>body.classList.add('signal-blackout'),720);
   setTimeout(()=>{body.classList.remove('signal-blackout');body.classList.add('signal-white')},900);
   setTimeout(()=>body.classList.remove('signal-white'),980);
-  setTimeout(()=>{body.classList.remove('signal-drop','signal-text');signalGlitch()},1550+Math.random()*500);
+  setTimeout(()=>{body.classList.remove('signal-drop','signal-text','signal-face-show');signalGlitch()},1550+Math.random()*500);
  },delay);
 }
 signalGlitch();
