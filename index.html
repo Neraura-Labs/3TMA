@@ -1,189 +1,101 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="تجربة رعب تفاعلية قصيرة. هل أنت متأكد أنك تريد المتابعة؟">
-  <title>3TMA — هل أنت متأكد؟</title>
-  <style>
-    :root{color-scheme:dark;--bg:#08090d;--panel:#11131b;--text:#eeeef2;--muted:#9698a5;--red:#b3132b;--red2:#ff243f}
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-    body{min-height:100svh;overflow:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);mix-blend-mode:overlay;z-index:5}
-    .noise{position:fixed;inset:-50%;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");z-index:6;animation:grain .18s steps(2) infinite}
-    @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
-    .screen{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:28px;transition:filter .2s}
-    .card{width:min(100%,570px);text-align:center;padding:clamp(28px,7vw,58px) clamp(22px,6vw,48px);background:linear-gradient(145deg,rgba(23,24,32,.94),rgba(9,10,15,.97));border:1px solid #292a35;box-shadow:0 25px 100px #0009;position:relative}
-    .mark{font-size:12px;letter-spacing:.42em;color:#777987;margin-bottom:30px;direction:ltr}
-    h1{font-size:clamp(27px,6vw,43px);line-height:1.5;margin:0 0 15px;font-weight:500}
-    p{color:var(--muted);font-size:15px;line-height:2;margin:0 auto 28px;max-width:390px}
-    button{font:inherit;cursor:pointer;border:1px solid #41424c;background:#171922;color:#f3f3f5;padding:14px 27px;min-width:145px;transition:.2s}
-    button:hover{border-color:#aeb0bc;transform:translateY(-2px)}
-    button:focus-visible{outline:2px solid #fff;outline-offset:4px}
-    .primary{background:#a30e26;border-color:#d51b37;box-shadow:0 0 28px #a30e2633}
-    .primary:hover{background:#c11330;border-color:#ff5267}
-    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    .tiny{font-size:11px;color:#646673;margin-top:28px}
-    .hidden{display:none!important}
-    #shock{position:fixed;inset:0;z-index:10;background:#030306;display:grid;place-items:center;opacity:0;pointer-events:none}
-    #shock.show{animation:shockIn 1.35s steps(1) forwards}
-    .face{width:min(78vw,440px);aspect-ratio:4/5;position:relative;filter:contrast(1.5);background:radial-gradient(ellipse at 50% 42%,#555 0,#17171b 30%,#030306 68%);clip-path:polygon(18% 0,82% 0,100% 28%,87% 100%,13% 100%,0 28%)}
-    .face:before{content:"";position:absolute;inset:12% 8% 4%;background:radial-gradient(ellipse at 34% 39%,#f4eeee 0 3%,#09090b 4% 10%,transparent 11%),radial-gradient(ellipse at 66% 39%,#f4eeee 0 3%,#09090b 4% 10%,transparent 11%),radial-gradient(ellipse at 50% 73%,#000 0 16%,transparent 17%),linear-gradient(90deg,transparent 15%,#777 48%,transparent 82%);opacity:.85}
-    .face:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#000 6px 8px);mix-blend-mode:multiply}
-    @keyframes shockIn{0%{opacity:0}8%{opacity:1}13%{opacity:.2}18%{opacity:1}24%{opacity:.05}31%{opacity:1}100%{opacity:1}}
-    body.glitch .screen{animation:jolt .12s steps(2) 8}
-    body.glitch .noise{opacity:.28}
-    @keyframes jolt{0%{transform:translate(0)}25%{transform:translate(7px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,4px)}100%{transform:translate(0)}}
-    #question{border-color:#641523;box-shadow:0 0 80px #780d2240,0 25px 100px #000}
-    #question h1{color:#f1e8ea;text-shadow:0 0 22px #bd102b66}
-    .refuse{border-color:#6d2632;color:#ffb4bd}
-    #ending{background:radial-gradient(ellipse at center,#250810 0,#08090d 65%)}
-    #ending h1{color:#ff344f}
-    .pulse{animation:pulse 1.2s infinite}
-    @keyframes pulse{50%{text-shadow:0 0 24px #ff173c;opacity:.7}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050609">
+<meta name="description" content="3TMA — تجربة رعب تفاعلية">
+<title>3TMA — التجربة الأولى</title>
+<style>
+:root{color-scheme:dark;--ink:#050609;--blood:#a20d25;--hot:#f02b45;--paper:#e8e5e3;--muted:#8b8990}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:Tahoma,Arial,sans-serif}
+body{min-height:100svh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 3px,#d7d1d1 4px,transparent 5px);mix-blend-mode:overlay}
+body:after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at center,transparent 28%,#000 100%);opacity:.8}
+.noise{position:fixed;inset:-50%;z-index:9;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");animation:grain .16s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,#241016 0,transparent 45%),linear-gradient(180deg,#08090d 0%,#09090d 48%,#030407 100%)}
+.ambient:before{content:"";position:absolute;left:50%;top:-20%;width:min(70vw,700px);height:120%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#17151b 48%,#17151b 52%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.36;filter:blur(24px)}
+.ambient:after{content:"";position:absolute;left:50%;bottom:-20%;width:1px;height:100%;background:#b21a31;box-shadow:0 0 55px 22px #8d1027;opacity:.13}
+.screen{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:24px}
+.card{width:min(100%,590px);position:relative;text-align:center;padding:clamp(32px,7vw,64px) clamp(23px,6vw,54px);background:linear-gradient(145deg,rgba(17,17,22,.88),rgba(5,6,9,.94));border:1px solid #39343a;box-shadow:0 30px 110px #000, inset 0 0 50px #ffffff05;backdrop-filter:blur(9px)}
+.card:before,.card:after{content:"";position:absolute;width:22px;height:22px;border-color:#8d2638;opacity:.8}
+.card:before{top:-1px;right:-1px;border-top:1px solid;border-right:1px solid}
+.card:after{bottom:-1px;left:-1px;border-bottom:1px solid;border-left:1px solid}
+.mark{direction:ltr;color:#8d858a;font-size:10px;letter-spacing:.48em;margin-bottom:38px}
+.status{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:24px;color:#77747d;font-size:10px;letter-spacing:.12em}
+.status i{width:6px;height:6px;border-radius:50%;background:#a51a31;box-shadow:0 0 12px #ef2444;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.2}}
+h1{font-size:clamp(29px,6.5vw,48px);line-height:1.55;font-weight:500;letter-spacing:-1px;margin:0 0 14px}
+p{max-width:410px;margin:0 auto 32px;color:#aaa5aa;font-size:14px;line-height:2.2}
+button{font:inherit;min-width:158px;padding:15px 25px;border:1px solid #55505a;background:#15151b;color:#eee;cursor:pointer;letter-spacing:.02em;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);border-color:#aaa}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button:disabled{opacity:.5;cursor:wait;transform:none}
+.primary{border-color:#8e1a30;background:linear-gradient(135deg,#751024,#390b17);box-shadow:0 0 35px #7b0d242b}
+.primary:hover{background:linear-gradient(135deg,#a31530,#4b0c1b);border-color:#e13b54;box-shadow:0 0 42px #b010304c}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.refuse{color:#d8b9bf;border-color:#65404a}
+.tiny{margin-top:34px;color:#625e67;font-size:10px;letter-spacing:.08em}
+.hidden{display:none!important}
+#intro .card{animation:fadeIn 1.4s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#shock{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:#010103;opacity:0;pointer-events:none;overflow:hidden}
+#shock.show{animation:flash 1.55s steps(1) forwards}
+#shock:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#6b1823 0,transparent 37%);opacity:.4}
+.entity{position:relative;width:min(88vw,500px);height:min(95svh,690px);filter:contrast(1.5) brightness(.72);background:radial-gradient(ellipse at 50% 38%,#777 0,#29252a 22%,#08080b 62%);clip-path:polygon(23% 0,77% 0,100% 32%,84% 100%,16% 100%,0 32%);transform:scale(1.18)}
+.entity:before{content:"";position:absolute;inset:8% 4% 0;background:radial-gradient(ellipse at 34% 37%,#e8dfdc 0 2.4%,#08080a 3.5% 10%,transparent 11%),radial-gradient(ellipse at 66% 37%,#e8dfdc 0 2.4%,#08080a 3.5% 10%,transparent 11%),radial-gradient(ellipse at 50% 70%,#020203 0 13%,transparent 14%),linear-gradient(90deg,transparent 15%,#8b7c7c 48%,#120f13 70%,transparent 86%);opacity:.9}
+.entity:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#000 5px 7px);mix-blend-mode:multiply}
+@keyframes flash{0%{opacity:0}7%{opacity:1}12%{opacity:.12}17%{opacity:1}23%{opacity:.02}29%{opacity:1}100%{opacity:1}}
+body.glitch .screen{animation:jolt .11s steps(2) 9}
+body.glitch .noise{opacity:.36}
+@keyframes jolt{0%{transform:translate(0)}25%{transform:translate(9px,-4px)}50%{transform:translate(-7px,3px)}75%{transform:translate(4px,5px)}100%{transform:translate(0)}}
+#question .card{border-color:#692033;box-shadow:0 0 90px #8e102d30,0 30px 110px #000}
+#question h1{color:#f0dfe2;text-shadow:0 0 28px #b31336}
+#question .status{color:#a47d86}
+#ending{background:radial-gradient(ellipse at center,#260812 0,#08090d 65%)}
+#ending h1{color:#ff435c;text-shadow:0 0 32px #c50e31}
+.pulse{animation:pulse 1.15s infinite}
+@keyframes pulse{50%{opacity:.65;text-shadow:0 0 44px #ff173c}}
+@media(max-width:480px){.screen{padding:17px}.card{padding:35px 20px}.mark{margin-bottom:30px}.actions button{flex:1;min-width:125px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <main class="screen" id="intro">
-    <section class="card">
-      <div class="mark">3TMA / EXPERIMENT 001</div>
-      <h1>مجرد تجربة صغيرة.</h1>
-      <p>مفيش حاجة تقلق...<br>خد وقتك، ولما تكون مستعد ابدأ.</p>
-      <button class="primary" id="start">ابدأ التجربة</button>
-      <div class="tiny">يفضّل استخدام سماعات الرأس</div>
-    </section>
-  </main>
-
-  <div id="shock" aria-hidden="true"><div class="face"></div></div>
-
-  <main class="screen hidden" id="question">
-    <section class="card">
-      <div class="mark">3TMA / EXPERIMENT 001</div>
-      <h1>متأكد إنك عايز تكمل؟</h1>
-      <p>اللي شوفته لسه البداية.</p>
-      <div class="actions">
-        <button class="primary" id="accept">موافق</button>
-        <button class="refuse" id="refuse">مش موافق</button>
-      </div>
-    </section>
-  </main>
-
-  <main class="screen hidden" id="next">
-    <section class="card">
-      <div class="mark">3TMA / EXPERIMENT 002</div>
-      <h1>لسه هنا؟</h1>
-      <p>وصلت لنهاية النموذج الأولي. المرحلة التالية لسه مش مفعّلة.</p>
-      <button id="back">إعادة التجربة</button>
-    </section>
-  </main>
-
-  <main class="screen hidden" id="ending">
-    <section class="card">
-      <div class="mark">3TMA / CONNECTION LOST</div>
-      <h1 class="pulse">اهرب بسرعة... اجريييي!</h1>
-      <p id="endNote">إنت اخترت الخروج. اقفل الصفحة لو حابب تنهي التجربة.</p>
-      <button id="leave">الخروج من التجربة</button>
-    </section>
-  </main>
-
-  <script>
-    (() => {
-      const $ = id => document.getElementById(id);
-      const screens = ['intro','question','next','ending'];
-      let audioCtx = null;
-      let started = false;
-
-      function show(id) {
-        screens.forEach(name => $(name).classList.toggle('hidden', name !== id));
-      }
-      function initAudio() {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx && !audioCtx) audioCtx = new Ctx();
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      }
-      function noiseBurst(duration, volume) {
-        if (!audioCtx) return;
-        const length = Math.floor(audioCtx.sampleRate * duration);
-        const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i=0;i<length;i++) data[i] = (Math.random()*2-1) * (1-i/length);
-        const source = audioCtx.createBufferSource();
-        const gain = audioCtx.createGain();
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass'; filter.frequency.value = 1250; filter.Q.value = .7;
-        source.buffer = buffer; gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + duration);
-        source.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-        source.start(); source.stop(audioCtx.currentTime + duration);
-      }
-      function scareSound() {
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const filter = audioCtx.createBiquadFilter();
-        osc.type = 'sawtooth'; filter.type = 'lowpass';
-        osc.frequency.setValueAtTime(180, now);
-        osc.frequency.exponentialRampToValueAtTime(920, now + .18);
-        osc.frequency.exponentialRampToValueAtTime(260, now + 1.15);
-        filter.frequency.setValueAtTime(2200, now);
-        filter.frequency.exponentialRampToValueAtTime(450, now + 1.2);
-        gain.gain.setValueAtTime(.0001, now);
-        gain.gain.linearRampToValueAtTime(.42, now + .08);
-        gain.gain.setValueAtTime(.32, now + .55);
-        gain.gain.exponentialRampToValueAtTime(.001, now + 1.25);
-        osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 1.3);
-        noiseBurst(.9,.28);
-      }
-      function speakEscape() {
-        const line = 'اهرب بسرعة... اجري!';
-        if ('speechSynthesis' in window) {
-          const utterance = new SpeechSynthesisUtterance(line);
-          utterance.lang = 'ar-EG'; utterance.rate = .78; utterance.pitch = .62; utterance.volume = 1;
-          window.speechSynthesis.speak(utterance);
-        }
-      }
-      $('start').addEventListener('click', () => {
-        if (started) return;
-        started = true;
-        initAudio();
-        show('intro');
-        $('start').disabled = true;
-        $('start').textContent = '...';
-        window.setTimeout(() => {
-          document.body.classList.add('glitch');
-          $('shock').classList.add('show');
-          scareSound();
-          window.setTimeout(() => {
-            $('shock').classList.remove('show');
-            document.body.classList.remove('glitch');
-            show('question');
-          }, 1500);
-        }, 900);
-      });
-      $('accept').addEventListener('click', () => { initAudio(); show('next'); });
-      $('refuse').addEventListener('click', () => {
-        initAudio();
-        show('ending');
-        scareSound();
-        window.setTimeout(speakEscape, 1150);
-      });
-      $('back').addEventListener('click', () => {
-        started = false; $('start').disabled = false; $('start').textContent = 'ابدأ التجربة';
-        show('intro');
-      });
-      $('leave').addEventListener('click', () => {
-        window.close();
-        $('endNote').textContent = 'المتصفح منع إغلاق الصفحة تلقائيًا. اقفل التبويب يدويًا لإنهاء التجربة.';
-        $('leave').textContent = 'تم';
-        $('leave').disabled = true;
-      });
-    })();
-  </script>
+<div class="ambient" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+<main class="screen" id="intro"><section class="card">
+<div class="mark">3TMA / EXPERIMENT 001</div><div class="status"><i></i> اتصال غير مستقر</div>
+<h1>مجرد تجربة صغيرة.</h1><p>مفيش حاجة تقلق...<br>خد وقتك، ولما تكون مستعد ابدأ.</p>
+<button class="primary" id="start">ابدأ التجربة</button><div class="tiny">لأفضل تجربة، استخدم سماعات الرأس وارفع الصوت بمستوى مريح</div>
+</section></main>
+<div id="shock" aria-hidden="true"><div class="entity"></div></div>
+<main class="screen hidden" id="question"><section class="card">
+<div class="mark">3TMA / EXPERIMENT 001</div><div class="status"><i></i> تم رصد وجود غير معروف</div>
+<h1>متأكد إنك عايز تكمل؟</h1><p>اللي شوفته لسه البداية.</p>
+<div class="actions"><button class="primary" id="accept">موافق</button><button class="refuse" id="refuse">مش موافق</button></div>
+</section></main>
+<main class="screen hidden" id="next"><section class="card">
+<div class="mark">3TMA / EXPERIMENT 002</div><div class="status"><i></i> تم تأكيد استمرارك</div>
+<h1>لسه هنا؟</h1><p>وصلت لنهاية النموذج الأولي. المرحلة التالية لسه مش مفعّلة.</p><button id="back">إعادة التجربة</button>
+</section></main>
+<main class="screen hidden" id="ending"><section class="card">
+<div class="mark">3TMA / CONNECTION LOST</div><div class="status"><i></i> فشل الاتصال</div>
+<h1 class="pulse">اهرب بسرعة... اجريييي!</h1><p id="endNote">إنت اخترت الخروج. اقفل الصفحة لو حابب تنهي التجربة.</p><button id="leave">الخروج من التجربة</button>
+</section></main>
+<script>
+(()=>{const $=id=>document.getElementById(id),screens=['intro','question','next','ending'];let audioCtx=null,started=false;
+function show(id){screens.forEach(name=>$(name).classList.toggle('hidden',name!==id))}
+function initAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx&&!audioCtx)audioCtx=new Ctx();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume()}
+function noiseBurst(duration,volume){if(!audioCtx)return;const length=Math.floor(audioCtx.sampleRate*duration),buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);const source=audioCtx.createBufferSource(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1250;filter.Q.value=.7;source.buffer=buffer;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);source.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);source.start();source.stop(audioCtx.currentTime+duration)}
+function scareSound(){if(!audioCtx)return;const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();osc.type='sawtooth';filter.type='lowpass';osc.frequency.setValueAtTime(180,now);osc.frequency.exponentialRampToValueAtTime(920,now+.18);osc.frequency.exponentialRampToValueAtTime(260,now+1.15);filter.frequency.setValueAtTime(2200,now);filter.frequency.exponentialRampToValueAtTime(450,now+1.2);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.42,now+.08);gain.gain.setValueAtTime(.32,now+.55);gain.gain.exponentialRampToValueAtTime(.001,now+1.25);osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.3);noiseBurst(.9,.28)}
+function speakEscape(){if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance('اهرب بسرعة... اجري!');u.lang='ar-EG';u.rate=.78;u.pitch=.62;u.volume=1;speechSynthesis.speak(u)}
+$('start').addEventListener('click',()=>{if(started)return;started=true;initAudio();$('start').disabled=true;$('start').textContent='...';setTimeout(()=>{document.body.classList.add('glitch');$('shock').classList.add('show');scareSound();setTimeout(()=>{$('shock').classList.remove('show');document.body.classList.remove('glitch');show('question')},1600)},900)});
+$('accept').addEventListener('click',()=>{initAudio();show('next')});
+$('refuse').addEventListener('click',()=>{initAudio();show('ending');scareSound();setTimeout(speakEscape,1150)});
+$('back').addEventListener('click',()=>{started=false;$('start').disabled=false;$('start').textContent='ابدأ التجربة';show('intro')});
+$('leave').addEventListener('click',()=>{window.close();$('endNote').textContent='المتصفح منع إغلاق الصفحة تلقائيًا. اقفل التبويب يدويًا لإنهاء التجربة.';$('leave').textContent='تم';$('leave').disabled=true});
+})();
+</script>
 </body>
 </html>
