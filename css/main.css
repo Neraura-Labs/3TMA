@@ -80,3 +80,12 @@ body.intro-light-flicker .ambient:before{animation:introBeamFlicker .48s steps(1
 @keyframes bloodFall{0%,12%{transform:scaleY(.72);opacity:.65}35%{transform:scaleY(1.18);opacity:1}70%{transform:scaleY(1.28);opacity:.9}100%{transform:scaleY(1.42);opacity:0}}
 @media(max-width:480px){.horror-logo{margin-bottom:25px;padding-bottom:25px}}
 @media(prefers-reduced-motion:reduce){.horror-logo,.horror-logo:before,.horror-logo:after{animation:none}}
+
+/* TRANSPARENT UPLOADED ATMA LOGO */
+.horror-logo-wrap{position:relative;isolation:isolate;width:min(100%,390px);margin:0 auto 30px;padding-bottom:26px}
+.horror-logo{display:block;position:relative;width:100%;height:auto;max-height:190px;object-fit:contain;margin:0 auto;padding:0;color:transparent;font-size:0;letter-spacing:normal;text-shadow:none;filter:drop-shadow(0 0 8px #a20d25) drop-shadow(0 0 22px #a20d2580);animation:logoHeartbeat 1.35s ease-in-out infinite;transform-origin:50% 58%}
+.horror-logo:before,.horror-logo:after{content:none!important}
+.horror-logo-wrap:before{content:"";position:absolute;z-index:-1;inset:8% 8% 20%;background:radial-gradient(ellipse,#a20d2548 0,transparent 70%);filter:blur(18px);animation:logoGlow 1.35s ease-in-out infinite}
+.horror-logo-wrap:after{content:"";position:absolute;left:13%;right:10%;top:calc(100% - 28px);height:43px;background:linear-gradient(180deg,#8f1024 0 18%,transparent 19%),radial-gradient(ellipse at 12% 8%,#a20d25 0 4px,transparent 5px),radial-gradient(ellipse at 37% 5%,#bd1732 0 3px,transparent 4px),radial-gradient(ellipse at 68% 8%,#8f1024 0 5px,transparent 6px),radial-gradient(ellipse at 91% 6%,#a20d25 0 3px,transparent 4px);background-repeat:no-repeat;clip-path:polygon(0 0,100% 0,100% 12%,91% 12%,89% 82%,85% 100%,82% 82%,81% 15%,69% 15%,67% 64%,63% 84%,60% 64%,59% 13%,39% 13%,37% 100%,33% 100%,31% 13%,17% 13%,15% 58%,11% 76%,8% 58%,7% 13%,0 13%);filter:drop-shadow(0 4px 5px #a20d25);transform-origin:top;animation:bloodFall 2.6s ease-in infinite}
+@media(max-width:480px){.horror-logo-wrap{margin-bottom:24px}.horror-logo{max-height:155px}}
+@media(prefers-reduced-motion:reduce){.horror-logo,.horror-logo-wrap:before,.horror-logo-wrap:after{animation:none}}
