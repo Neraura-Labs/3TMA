@@ -194,3 +194,49 @@ body.intro-presence-show #intro .card{animation:none!important}
 }
 #intro .intro-warning{display:none!important}
 @media(prefers-reduced-motion:reduce){body.intro-presence-show #intro .intro-presence{display:none}}
+
+/* REEL-STYLE ENTRY FLOW */
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x}
+body{height:100svh}
+.screen{height:100svh;min-height:100svh;max-height:100svh;overflow:hidden;overscroll-behavior:none}
+#profile{z-index:20;background:radial-gradient(ellipse at 50% 12%,#241019 0,transparent 48%),#050609}
+.profile-card{max-height:calc(100svh - 34px);overflow-y:auto;overscroll-behavior:contain;text-align:right}
+.profile-mark{direction:ltr;text-align:left;color:#8d858a;font:10px "Courier New",monospace;letter-spacing:.3em;margin-bottom:28px}
+.profile-card h1{text-align:center}.profile-card>p{text-align:center}
+.profile-form{display:grid;gap:9px;text-align:right;margin-top:22px}
+.profile-form label{color:#c9b9bf;font-size:12px;margin-top:8px}
+.profile-form input,.profile-form select{width:100%;min-height:52px;padding:13px 15px;border:1px solid #51404a;background:#0b0a0f;color:#f2e9ec;font:16px Tahoma,Arial,sans-serif;outline:none;border-radius:0}
+.profile-form input:focus,.profile-form select:focus{border-color:#a52b46;box-shadow:0 0 20px #9f18332b}
+.profile-form input::placeholder{color:#716a72}.profile-form select{appearance:auto}
+.profile-form button{width:100%;margin-top:8px}
+.profile-error{min-height:18px;margin:0;color:#ff7186;font-size:11px}
+.welcome-line{margin:-8px 0 20px;color:#e8cbd2;font-size:15px;text-shadow:0 0 18px #a20d25;letter-spacing:.04em}
+#kids{z-index:21;background:linear-gradient(180deg,#8bdcff 0%,#d6f5ff 57%,#9be17c 57%,#58b957 100%);color:#17314a}
+.kids-card{position:relative;width:min(100%,700px);height:100%;padding:clamp(28px,7vh,65px) 20px 20px;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.kids-card h1{position:relative;z-index:2;margin:12px 0 5px;color:#173b65;font-weight:900;text-shadow:0 2px #fff;font-size:clamp(27px,7vw,43px)}
+.kids-card p{position:relative;z-index:2;margin:0 auto;color:#244969;font-weight:bold}
+.kids-sun{position:absolute;top:5%;right:8%;width:76px;height:76px;border-radius:50%;background:#ffe56d;box-shadow:0 0 0 12px #ffe56d33,0 0 50px #fff2a0}
+.balloon{position:absolute;width:43px;height:54px;border-radius:50% 50% 46% 46%;z-index:1;animation:balloonFloat 4s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;left:50%;top:100%;height:48px;border-left:1px solid #ffffffb0}
+.balloon-one{top:16%;left:10%;background:#ff6680;transform:rotate(-10deg)}
+.balloon-two{top:27%;right:12%;background:#a47bff;animation-delay:-1.3s}
+.balloon-three{top:10%;left:34%;background:#ffbf48;animation-delay:-2.2s}
+@keyframes balloonFloat{50%{translate:0 -13px}}
+.playground{position:relative;width:min(100%,480px);height:clamp(220px,42vh,340px);margin-top:auto;margin-bottom:12px;z-index:2}
+.slide{position:absolute;left:8%;bottom:18px;width:43%;height:80%}
+.slide-top{position:absolute;left:5%;top:0;width:42%;height:18%;border-radius:18px 18px 4px 4px;background:#ffb52e;border:7px solid #f47c36}
+.slide-lane{position:absolute;left:28%;top:14%;width:52%;height:78%;background:linear-gradient(110deg,#ff7c45,#ffcf52);clip-path:polygon(0 0,100% 0,55% 100%,0 100%);border-radius:0 0 20px 20px}
+.slide-foot{position:absolute;left:4%;bottom:0;width:48%;height:12%;background:#4386c7;border-radius:10px}
+.swing{position:absolute;right:5%;bottom:18px;width:42%;height:90%}
+.swing-bar{position:absolute;top:0;left:3%;width:94%;height:13px;border-radius:12px;background:#4386c7}
+.swing:before,.swing:after{content:"";position:absolute;top:0;height:100%;width:12px;background:#4386c7;transform-origin:top}
+.swing:before{left:9%;transform:rotate(10deg)}.swing:after{right:9%;transform:rotate(-10deg)}
+.swing-rope{position:absolute;top:8%;height:65%;width:4px;background:#fff}
+.swing-rope.left{left:31%}.swing-rope.right{right:31%}
+.swing-seat{position:absolute;top:72%;left:20%;width:60%;height:13px;border-radius:12px;background:#f45b75;box-shadow:0 5px 0 #bd365b}
+.ball-pit{position:absolute;left:36%;bottom:0;width:28%;height:24%;border-radius:50% 50% 18% 18%;background:#6dbee9;border:8px solid #fff;display:flex;justify-content:space-evenly;align-items:center;overflow:hidden}
+.ball-pit i{width:22px;height:22px;border-radius:50%;background:#ff6680}
+.ball-pit i:nth-child(2){background:#ffdb59}.ball-pit i:nth-child(3){background:#9a7cff}.ball-pit i:nth-child(4){background:#6dd6a3}.ball-pit i:nth-child(5){background:#ff9b48}
+.kids-ground{position:absolute;bottom:-10px;left:-10%;width:120%;height:22%;background:#55b75c;border-radius:50% 50% 0 0}
+.kids-caption{position:relative;z-index:3;margin:0 0 12px;padding:12px 22px;border-radius:30px;background:#fff;color:#315c79;font-weight:bold;box-shadow:0 6px 0 #d2e9f4}
+@media(max-height:650px){.profile-card{padding:22px 18px}.profile-mark{margin-bottom:14px}.profile-card h1{font-size:27px}.profile-card>p{margin-bottom:12px}.profile-form{gap:5px;margin-top:10px}.profile-form input,.profile-form select{min-height:43px}.playground{height:38vh}.kids-card{padding-top:26px}}
