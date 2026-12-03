@@ -56,7 +56,7 @@
           $("door-heading").textContent="مين اللي وراك؟";
           $("door-line").textContent="الصوت اللي في التسجيل... طالع من جوه الشقة.";
           $("door-warning").textContent="محدش واقف قدام الباب دلوقتي.";
-          $("look-door").textContent="افتح التسجيل تاني";
+          $("look-door").textContent="ادخل الشقة";
           $("look-door").hidden=false;
           $("ignore-door").classList.remove("is-hidden");
           doorState="recovered";
@@ -93,5 +93,5 @@
     schedule(()=>{if(!$("door").classList.contains("is-hidden"))startChapter();},2500);
   });
   buildWaveform();show("opening");
-  document.addEventListener("visibilitychange",()=>{if(!audioContext||!masterGain)return;masterGain.gain.setTargetAtTime(document.hidden?.0001:.1,audioContext.currentTime,.2);});
+  document.addEventListener("visibilitychange",()=>{if(!audioContext||!masterGain)return;masterGain.gain.setTargetAtTime(document.hidden ? 0.0001 : 0.1,audioContext.currentTime,.2);});
 })();
