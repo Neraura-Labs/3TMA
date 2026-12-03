@@ -43,15 +43,15 @@
   function introHaunting(first = true) {
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    const wait = first ? 1900 : 5200 + Math.random() * 4200;
+    const wait = first ? 4800 : 15000 + Math.random() * 9000;
     setTimeout(() => {
       if (!$("intro").classList.contains("hidden") && !document.hidden) {
-        const presence = first || Math.random() > .28;
-        const cls = presence ? "intro-presence-show" : "intro-warning-show";
+        const presence = true;
+        const cls = "intro-presence-show";
         document.body.classList.remove("intro-presence-show", "intro-warning-show");
         void document.body.offsetWidth;
         document.body.classList.add(cls);
-        setTimeout(() => document.body.classList.remove(cls), presence ? 1700 : 1300);
+        setTimeout(() => document.body.classList.remove(cls), 2200);
       }
       introHaunting(false);
     }, wait);
