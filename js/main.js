@@ -36,6 +36,7 @@
   function resetDoor(){const door=$("door");door.classList.remove("has-presence","is-peeking","is-blackout","is-flash","is-recovered","is-knocking");doorState="waiting";$("look-door").hidden=false;$("look-door").textContent="بص من العين السحرية";$("ignore-door").classList.add("is-hidden");}
   function startChapter(){if(chapterMounted)return;show("chapter");if(!window.T3TChapter01)return;chapterMounted=true;window.T3TChapter01.mount($("chapter-root"),()=>{chapterMounted=false;started=false;show("opening");});}
   function revealPresence(){
+    clearTimers();
     const door=$("door");if(doorState!=="waiting")return;
     doorState="revealed";door.classList.add("is-peeking","has-presence");
     $("door-heading").textContent="استنى...";
@@ -86,6 +87,7 @@
   });
   $("ignore-door").addEventListener("click",()=>{
     if(doorState==="blackout")return;
+    clearTimers();
     $("door-heading").textContent="هو عارف إنك هنا.";
     $("door-line").textContent="صوتك جه من الناحية التانية: «افتح... أنا إنت».";
     $("door-warning").textContent="متردش عليه.";
