@@ -1,177 +1,111 @@
 (()=> {
   const $ = id => document.getElementById(id);
-  const screens = ["profile", "kids", "intro", "question", "next", "ending"];
+  const scenes = ["opening","recording","choice","door","chapter"];
   let started = false;
+  let audioContext = null;
+  let masterGain = null;
   let chapterMounted = false;
-  document.body.classList.remove("signal-face-show");
-  const visitor = { name: "", age: 0, gender: "" };
-  $("profile-form").addEventListener("submit", event => {
-    event.preventDefault();
-    const name = $("visitor-name").value.trim().replace(/\s+/g, " ");
-    const age = Number($("visitor-age").value);
-    const gender = $("visitor-gender").value;
-    const error = $("profile-error");
-    if (!name || !Number.isInteger(age) || age < 1 || age > 120 || !gender) {
-      error.textContent = "راجع البيانات واكتبها بشكل صحيح.";
-      return;
-    }
-    visitor.name = name.slice(0, 32);
-    visitor.age = age;
-    visitor.gender = gender;
-    error.textContent = "";
-    if (age <= 18) {
-      $("kids-name").textContent = visitor.name;
-      show("kids");
-      return;
-    }
-    $("welcome-line").textContent = "أهلاً بيك يا " + visitor.name;
-    show("intro");
-  });
+  const answers = { home: false, who: false };
 
   function show(id) {
-    screens.forEach(name => $(name).classList.toggle("hidden", name !== id));
+    scenes.forEach(name => $(name).classList.toggle("is-hidden", name !== id));
   }
-  function play(id) {
-    const audio = $(id);
-    if (!audio) return;
-    audio.pause();
-    audio.currentTime = 0;
-    audio.volume = .92;
-    const result = audio.play();
-    if (result && result.catch) result.catch(() => {});
+  function unlockSound() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioContext) {
+      audioContext = new AudioCtx();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioContext.destination);
+      const osc = audioContext.createOscillator();
+      const low = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.value = 42;
+      low.type = "lowpass";
+      low.frequency.value = 75;
+      gain.gain.value = 0.17;
+      osc.connect(low); low.connect(gain); gain.connect(masterGain); osc.start();
+      masterGain.gain.setTargetAtTime(0.12, audioContext.currentTime, 1.8);
+    }
+    if (audioContext.state === "suspended") audioContext.resume().catch(()=>{});
   }
-  function speakEscape() {
-    const face = document.querySelector(".signal-face");
-    document.body.classList.remove("signal-face-show");
-    if (face) void face.offsetWidth;
-    document.body.classList.add("signal-face-show");
-    play("voiceAudio");
-    setTimeout(() => document.body.classList.remove("signal-face-show"), 3400);
+  function tone(freq=58,duration=.22,volume=.12,type="sine") {
+    if (!audioContext) return;
+    const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+    osc.type=type; osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(volume,audioContext.currentTime+.025);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+    osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration+.04);
   }
-  function signalGlitch() {
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    const delay = 2600 + Math.random() * 4200;
-    setTimeout(() => {
-      const introVisible = !$("intro").classList.contains("hidden");
-      if (introVisible && !document.hidden && !started) {
-        document.body.classList.remove("intro-light-flicker");
-        void document.body.offsetWidth;
-        document.body.classList.add("intro-light-flicker");
-        setTimeout(() => document.body.classList.remove("intro-light-flicker"), 520);
-      }
-      if (!started) signalGlitch();
-    }, delay);
+  function knock() {
+    tone(47,.19,.24,"triangle");
+    setTimeout(()=>tone(39,.24,.2,"triangle"),390);
+    setTimeout(()=>tone(44,.16,.16,"triangle"),810);
   }
-  function introHaunting(first = true) {
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    const wait = first ? 4800 : 15000 + Math.random() * 9000;
-    setTimeout(() => {
-      if (!$("intro").classList.contains("hidden") && !document.hidden) {
-        const presence = true;
-        const cls = "intro-presence-show";
-        document.body.classList.remove("intro-presence-show", "intro-warning-show");
-        void document.body.offsetWidth;
-        document.body.classList.add(cls);
-        setTimeout(() => document.body.classList.remove(cls), 2200);
-      }
-      introHaunting(false);
-    }, wait);
+  function buildWaveform() {
+    const wave=$("waveform");
+    for(let i=0;i<39;i++){
+      const bar=document.createElement("i");
+      bar.style.setProperty("--h",(7+Math.abs(Math.sin(i*1.71)*Math.cos(i*.43))*32)+"px");
+      bar.style.setProperty("--d",(-Math.random()*.9)+"s");
+      wave.appendChild(bar);
+    }
   }
-
   function startChapter() {
-    show("next");
-    if (!chapterMounted && window.T3TChapter01) {
-      chapterMounted = true;
-      const oldRoot = $("chapter-root");
-      const freshRoot = oldRoot.cloneNode(false);
-      oldRoot.replaceWith(freshRoot);
-      window.T3TChapter01.mount(freshRoot, () => {
-        chapterMounted = false;
-        started = false;
-        $("start").disabled = false;
-        $("start").textContent = "إعادة التجربة";
-        show("intro");
-      });
-    }
+    show("chapter");
+    if(chapterMounted || !window.T3TChapter01) return;
+    chapterMounted=true;
+    const root=$("chapter-root");
+    window.T3TChapter01.mount(root,()=>{chapterMounted=false;show("opening");$("opening").querySelector(".opening-title").textContent="عَتْمَة";});
   }
 
-  function introBehavior() {
-    const intro = $("intro");
-    const status = intro.querySelector(".status");
-    const heading = intro.querySelector("h1");
-    const paragraph = intro.querySelector("p");
-    if (!status || !heading || !paragraph) return;
-
-    const originalStatus = status.innerHTML;
-    const originalHeading = heading.textContent;
-    const originalParagraph = paragraph.innerHTML;
-    let played = false;
-
-    function stillAtIntro() {
-      return !intro.classList.contains("hidden") && !document.hidden && !started;
-    }
-    function whisper(statusText, title, copy, duration = 1900) {
-      if (!stillAtIntro()) return;
-      status.textContent = statusText;
-      heading.textContent = title;
-      paragraph.textContent = copy;
-      intro.classList.add("intro-ui-breach");
-      setTimeout(() => {
-        status.innerHTML = originalStatus;
-        heading.textContent = originalHeading;
-        paragraph.innerHTML = originalParagraph;
-        intro.classList.remove("intro-ui-breach");
-      }, duration);
-    }
-
-    setTimeout(() => {
-      if (played || !stillAtIntro()) return;
-      played = true;
-      whisper("تم رصد اتصال إضافي", "إنت لوحدك؟", "مفيش حد المفروض يكون هنا.", 2100);
-    }, 14500);
-
-    setTimeout(() => {
-      if (!stillAtIntro()) return;
-      whisper("مصدر الاتصال: غير معروف", "متبصّش وراك.", "إحنا مش بنهزر المرة دي.", 1600);
-    }, 31000);
-  }
-
-  show("profile");
-  signalGlitch();
-  introHaunting();
-  introBehavior();
-  $("start").addEventListener("click", () => {
-    if (started) return;
-    started = true;
-    $("start").disabled = true;
-    $("start").textContent = "...";
-    if (window.T3TAudio) window.T3TAudio.unlock();
-    setTimeout(() => {
-      document.body.classList.add("glitch");
-      $("shock").classList.add("show");
-      play("jumpAudio");
-      setTimeout(() => {
-        $("shock").classList.remove("show");
-        document.body.classList.remove("glitch");
-        show("question");
-      }, 1600);
-    }, 900);
+  $("open-message").addEventListener("click",()=>{
+    if(started) return;
+    started=true;unlockSound();
+    if(window.T3TAudio) window.T3TAudio.unlock();
+    show("recording");
+    $("recording").classList.add("playing");
+    tone(130,.35,.08,"sine");
+    setTimeout(()=>{$("transcript-second").classList.remove("is-hidden");tone(52,.5,.12,"triangle");},3200);
+    setTimeout(()=>$("continue-recording").classList.remove("is-hidden"),5900);
   });
-  $("accept").addEventListener("click", () => {
-    if (window.T3TAudio) window.T3TAudio.unlock();
-    startChapter();
+  $("continue-recording").addEventListener("click",()=>show("choice"));
+  document.querySelectorAll("[data-answer]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const answer=button.dataset.answer;
+      answers[answer]=true;
+      if(window.T3TMemory) window.T3TMemory.choose("opening-reply",answer);
+      show("door");
+      $("door-heading").textContent=answer==="home"?"تمام...":"مش مهم أنا مين.";
+      $("door-line").textContent=answer==="home"?"خليك مكانك. متقربش من الباب.":"بص قدامك... الباب اللي في آخر الممر.";
+      $("door-eyebrow").textContent="رسالة جديدة · 03:19 AM";
+      $("look-door").textContent="بص من العين السحرية";
+      $("ignore-door").classList.remove("is-hidden");
+      setTimeout(()=>{if(!$("door").classList.contains("is-hidden")){knock();$("door").classList.add("is-knocking");$("door-warning").textContent="تلات خبطات... وبعدها سكون.";setTimeout(()=>$("door").classList.remove("is-knocking"),1600);}},1700);
+    });
   });
-  $("refuse").addEventListener("click", () => {
-    show("ending");
-    play("jumpAudio");
-    setTimeout(speakEscape, 1050);
+  $("look-door").addEventListener("click",()=>{
+    const door=$("door");
+    door.classList.add("has-presence");
+    $("door-heading").textContent="إنت شايفه؟";
+    $("door-line").textContent="فيه حد واقف قدام الباب... بس مفيش ضل تحت رجليه.";
+    $("door-warning").textContent="متفتحش الباب.";
+    $("look-door").textContent="أنا عايز أخرج";
+    $("look-door").onclick=null;
+    $("look-door").addEventListener("click",startChapter,{once:true});
+    $("ignore-door").classList.remove("is-hidden");
+    tone(31,.9,.2,"sawtooth");
   });
-  $("leave").addEventListener("click", () => {
-    window.close();
-    $("endNote").textContent = "المتصفح منع إغلاق الصفحة تلقائيًا. اقفل التبويب يدويًا لإنهاء التجربة.";
-    $("leave").textContent = "تم";
-    $("leave").disabled = true;
+  $("ignore-door").addEventListener("click",()=>{
+    $("door-heading").textContent="هو عارف إنك هنا.";
+    $("door-line").textContent="صوتك جه من الناحية التانية: «افتح... أنا إنت».";
+    $("door-warning").textContent="انقطاع في الإشارة";
+    setTimeout(()=>{if(!$("door").classList.contains("is-hidden"))startChapter();},3200);
   });
+  buildWaveform();
+  show("opening");
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&audioContext&&masterGain)masterGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.08);else if(!document.hidden&&audioContext&&masterGain)masterGain.gain.setTargetAtTime(.12,audioContext.currentTime,.5);});
 })();
