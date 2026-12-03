@@ -100,7 +100,7 @@
         }
         modal("لوحة الأرقام",'العلامات اللي لقيتها ممكن تكون الرمز. رتبها زي ما ظهرتلك: الحائط، الدرج، الشريط.<form class="room-code-form" data-form="door-code"><input name="code" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••" aria-label="رمز الباب"><p class="code-error" aria-live="polite"></p><button class="room-primary" type="submit">جرّب الرمز</button></form>','<button class="room-secondary" data-action="close">مش دلوقتي</button>');
       }else{
-        modal("الباب مفتوح","من ورا الباب مفيش ممر. فيه نفس الأوضة... بس كل حاجة فيها متعكوسة. وعلى الحيطة مكتوب اسمك.",'<button class="room-primary" data-action="cross">ادخل</button><button class="room-secondary" data-action="close">استنى</button>');
+        modal("الباب مفتوح","من ورا الباب مفيش ممر. فيه نفس الأوضة... بس كل حاجة فيها متعكوسة. وعلى الحيطة مكتوب اسمك.",'<button class="room-primary" data-action="cross">ادخل</button><button class="room-secondary" data-action="retreat">ارجع ومتدخلش</button>');
       }
     }
     function endScene(){
@@ -120,6 +120,7 @@
       if(action==="journal"){journal();return;}
       if(action==="door"){door();return;}
       if(action==="cross"){memory.choose("chapter01-final","cross");endScene();return;}
+      if(action==="retreat"){memory.choose("chapter01-final","retreat");endScene();return;}
       if(action==="finish"){onExit&&onExit();return;}
     };
     const handleSubmit = event=>{
