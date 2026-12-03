@@ -74,8 +74,50 @@
     }
   }
 
+  function introBehavior() {
+    const intro = $("intro");
+    const status = intro.querySelector(".status");
+    const heading = intro.querySelector("h1");
+    const paragraph = intro.querySelector("p");
+    if (!status || !heading || !paragraph) return;
+
+    const originalStatus = status.innerHTML;
+    const originalHeading = heading.textContent;
+    const originalParagraph = paragraph.innerHTML;
+    let played = false;
+
+    function stillAtIntro() {
+      return !intro.classList.contains("hidden") && !document.hidden && !started;
+    }
+    function whisper(statusText, title, copy, duration = 1900) {
+      if (!stillAtIntro()) return;
+      status.textContent = statusText;
+      heading.textContent = title;
+      paragraph.textContent = copy;
+      intro.classList.add("intro-ui-breach");
+      setTimeout(() => {
+        status.innerHTML = originalStatus;
+        heading.textContent = originalHeading;
+        paragraph.innerHTML = originalParagraph;
+        intro.classList.remove("intro-ui-breach");
+      }, duration);
+    }
+
+    setTimeout(() => {
+      if (played || !stillAtIntro()) return;
+      played = true;
+      whisper("تم رصد اتصال إضافي", "إنت لوحدك؟", "مفيش حد المفروض يكون هنا.", 2100);
+    }, 14500);
+
+    setTimeout(() => {
+      if (!stillAtIntro()) return;
+      whisper("مصدر الاتصال: غير معروف", "متبصّش وراك.", "إحنا مش بنهزر المرة دي.", 1600);
+    }, 31000);
+  }
+
   signalGlitch();
   introHaunting();
+  introBehavior();
   $("start").addEventListener("click", () => {
     if (started) return;
     started = true;
