@@ -19,18 +19,18 @@
 </section></main>
 <div id="shock" aria-hidden="true"><div class="entity"></div></div>
 <main class="screen hidden" id="question"><section class="card">
-<div class="mark">3TMA / EXPERIMENT 001</div><div class="status"><i></i> تم رصد وجود غير معروف</div>
+<div class="status"><i></i> تم رصد وجود غير معروف</div>
 <h1>متأكد إنك عايز تكمل؟</h1><p>اللي شوفته لسه البداية.</p>
 <div class="actions"><button class="primary" id="accept">موافق</button><button class="refuse" id="refuse">مش موافق</button></div>
 </section></main>
-<main class="screen hidden" id="next"><section class="card">
-<div class="mark">3TMA / EXPERIMENT 002</div><div class="status"><i></i> تم تأكيد استمرارك</div>
-<h1>لسه هنا؟</h1><p>وصلت لنهاية النموذج الأولي. المرحلة التالية لسه مش مفعّلة.</p><button id="back">إعادة التجربة</button>
-</section></main>
+<main class="screen hidden" id="next"><section class="card chapter-card" id="chapter-root" aria-live="polite"></section></main>
 <main class="screen hidden" id="ending"><section class="card">
 <div class="mark">3TMA / CONNECTION LOST</div><div class="status"><i></i> فشل الاتصال</div>
 <h1 class="pulse">اهرب بسرعة... اجريييي!</h1><p id="endNote">إنت اخترت الخروج. اقفل الصفحة لو حابب تنهي التجربة.</p><button id="leave">الخروج من التجربة</button>
 </section></main>
+<script src="js/systems/memory-system.js" defer></script>
+<script src="js/systems/audio-engine.js" defer></script>
+<script src="js/chapters/chapter-01.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
