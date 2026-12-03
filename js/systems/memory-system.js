@@ -8,7 +8,7 @@
   let state = read();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
   window.T3TMemory = {
-    get: () => structuredClone ? structuredClone(state) : JSON.parse(JSON.stringify(state)),
+    get: () => typeof structuredClone === "function" ? structuredClone(state) : JSON.parse(JSON.stringify(state)),
     clue(id) { if (!state.clues.includes(id)) state.clues.push(id); save(); },
     choose(id, value) { state.choices = state.choices.filter(x => x.id !== id); state.choices.push({ id, value, at: Date.now() }); save(); },
     flag(id, value = true) { state.flags[id] = value; save(); },
