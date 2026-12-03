@@ -1,9 +1,32 @@
 (()=> {
   const $ = id => document.getElementById(id);
-  const screens = ["intro", "question", "next", "ending"];
+  const screens = ["profile", "kids", "intro", "question", "next", "ending"];
   let started = false;
   let chapterMounted = false;
   document.body.classList.remove("signal-face-show");
+  const visitor = { name: "", age: 0, gender: "" };
+  $("profile-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = $("visitor-name").value.trim().replace(/\s+/g, " ");
+    const age = Number($("visitor-age").value);
+    const gender = $("visitor-gender").value;
+    const error = $("profile-error");
+    if (!name || !Number.isInteger(age) || age < 1 || age > 120 || !gender) {
+      error.textContent = "راجع البيانات واكتبها بشكل صحيح.";
+      return;
+    }
+    visitor.name = name.slice(0, 32);
+    visitor.age = age;
+    visitor.gender = gender;
+    error.textContent = "";
+    if (age <= 18) {
+      $("kids-name").textContent = visitor.name;
+      show("kids");
+      return;
+    }
+    $("welcome-line").textContent = "أهلاً بيك يا " + visitor.name;
+    show("intro");
+  });
 
   function show(id) {
     screens.forEach(name => $(name).classList.toggle("hidden", name !== id));
@@ -37,7 +60,8 @@
         document.body.classList.add("intro-light-flicker");
         setTimeout(() => document.body.classList.remove("intro-light-flicker"), 520);
       }
-      signalGlitch();
+      show("profile");
+  signalGlitch();
     }, delay);
   }
   function introHaunting(first = true) {
