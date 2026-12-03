@@ -97,3 +97,22 @@ body.intro-light-flicker .ambient{animation:introPowerFlicker .48s steps(1) both
   #intro .card{animation:none}
   body.intro-light-flicker .ambient{animation:none}
 }
+
+
+/* Keep the intro card above every atmospheric overlay */
+#intro{z-index:10}
+#intro .card{position:relative;z-index:11;animation:introCardBreathe 3.8s ease-in-out infinite}
+body.intro-light-flicker .ambient:before{animation:introBeamFlicker .48s steps(1) both}
+@keyframes introBeamFlicker{
+  0%,100%{opacity:.36;filter:blur(24px) brightness(1)}
+  12%{opacity:.29;filter:blur(24px) brightness(.92)}
+  24%{opacity:.43;filter:blur(24px) brightness(1.12)}
+  37%{opacity:.32;filter:blur(24px) brightness(.96)}
+  51%{opacity:.46;filter:blur(24px) brightness(1.18)}
+  63%{opacity:.31;filter:blur(24px) brightness(.94)}
+  78%{opacity:.41;filter:blur(24px) brightness(1.08)}
+  90%{opacity:.34;filter:blur(24px) brightness(.98)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.intro-light-flicker .ambient:before{animation:none}
+}
