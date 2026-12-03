@@ -104,3 +104,30 @@ button{font:inherit}
 .chapter-shell .chapter-copy{max-width:none}
 @media(max-width:520px){.scene{padding:22px}.opening-subtitle{margin-bottom:40px}.choice-actions{grid-template-columns:1fr}.hall-door{width:55vw}.door-copy{margin-top:39vh}.chapter-shell .clue-grid{grid-template-columns:1fr}.chapter-shell .clue-card{min-height:78px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* THE FIRST PRESENCE — controlled reveal, not a looping decoration */
+.scene-door.is-peeking .hallway{filter:contrast(1.25) brightness(.68);transform:scale(1.035);transition:filter .7s,transform 1.2s}
+.scene-door.is-peeking .peephole-mask{opacity:1}
+.peephole-mask{position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;transition:opacity .8s;background:radial-gradient(ellipse at 50% 45%,transparent 0 18%,#000 19% 100%)}
+.peephole-ring{position:absolute;left:50%;top:45%;width:min(44vw,390px);aspect-ratio:1;border:1px solid #b3a2a033;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 9px #000,0 0 0 10px #6c5c5c25,0 0 90px 30px #000 inset}
+.door-shadow{width:clamp(75px,15vw,135px);height:clamp(230px,42vh,390px);top:23%;filter:blur(5px);transition:opacity .12s}
+.presence-head{position:absolute;top:0;left:50%;width:36%;height:22%;transform:translateX(-50%);border-radius:48% 48% 42% 42%;background:#010101;box-shadow:0 0 22px 8px #000}
+.presence-body{position:absolute;top:17%;left:50%;width:78%;height:68%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#010101 18% 82%,transparent);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);filter:blur(4px)}
+.presence-arm{position:absolute;top:24%;height:68%;width:19%;background:#010101;filter:blur(4px);transform-origin:top}
+.presence-arm.left{left:8%;transform:rotate(9deg)}
+.presence-arm.right{right:8%;transform:rotate(-12deg)}
+.scene-door.has-presence .door-shadow{animation:presenceHold 2.1s ease-out both}
+@keyframes presenceHold{0%{opacity:0;transform:translate(-50%,18px) scale(.82)}18%{opacity:1}52%{transform:translate(-50%,0) scale(1.04)}100%{opacity:.94;transform:translate(-50%,-2px) scale(1)}}
+.scene-door.is-peeking .door-shadow{left:50%;top:21%;transform:translateX(-50%) scale(1.18)}
+.scene-door.is-blackout .blackout-flash{opacity:1}
+.blackout-flash{position:absolute;z-index:30;inset:0;pointer-events:none;background:#000;opacity:0;transition:opacity .08s}
+.scene-door.is-flash .blackout-flash{background:#c9c1bd;opacity:.92}
+.scene-door.is-flash{animation:frameHit .12s steps(2) 2}
+@keyframes frameHit{50%{transform:translateX(3px)}}
+.scene-door.is-blackout .door-copy{opacity:0}
+.scene-door.is-blackout .hallway{filter:brightness(0)!important}
+.scene-door.is-blackout .bottom-warning{opacity:0}
+.scene-door.is-recovered .door-copy{animation:appear .7s ease both}
+.scene-door.is-recovered .hall-light{animation:lightFail .45s infinite}
+.scene-door.is-recovered .door-heading-glitch{color:#c6a9af;text-shadow:2px 0 #a11b35,-2px 0 #31505a}
+@media(max-width:520px){.peephole-ring{width:65vw}.door-shadow{height:34vh}}
