@@ -28,7 +28,7 @@ body.signal-blackout .screen,body.signal-blackout .ambient,body.signal-blackout 
 body.signal-white .signal{background:#e7e7e7;opacity:.96;mix-blend-mode:normal}
 body.signal-white .ambient{filter:brightness(3)}
 
-.signal-face{position:fixed;z-index:6;left:50%;top:50%;width:min(58vw,330px);height:min(72vh,430px);transform:translate(-50%,-46%) scale(.88);opacity:0;pointer-events:none;filter:grayscale(1) contrast(2.1) blur(.35px);background:
+.signal-face{visibility:hidden;position:fixed;z-index:6;left:50%;top:50%;width:min(58vw,330px);height:min(72vh,430px);transform:translate(-50%,-46%) scale(.88);opacity:0;pointer-events:none;filter:grayscale(1) contrast(2.1) blur(.35px);background:
 radial-gradient(ellipse at 50% 22%,rgba(220,220,220,.32) 0 2%,transparent 20%),
 radial-gradient(ellipse at 34% 43%,rgba(0,0,0,.98) 0 5%,transparent 10%),
 radial-gradient(ellipse at 67% 43%,rgba(0,0,0,.98) 0 5%,transparent 10%),
@@ -38,7 +38,7 @@ radial-gradient(ellipse at 50% 48%,rgba(170,165,165,.46) 0 22%,rgba(40,38,42,.36
 -webkit-mask-image:radial-gradient(ellipse at center,#000 0 42%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 0 42%,transparent 74%)}
 .signal-face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.22) 4px,transparent 5px);mix-blend-mode:screen;opacity:.8}
 .signal-face:after{content:"";position:absolute;inset:8% 15%;background:linear-gradient(90deg,transparent 0 28%,rgba(255,255,255,.16) 45%,transparent 65%);filter:blur(12px);transform:skewY(-8deg)}
-body.signal-face-show .signal-face{animation:faceIn 3.4s steps(7) both}
+body.signal-face-show .signal-face{visibility:visible;animation:faceIn 3.4s steps(7) both}
 @keyframes faceIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.7) skewX(8deg);filter:grayscale(1) contrast(3) blur(5px)}8%{opacity:.92;transform:translate(-48%,-47%) scale(1.03) skewX(-4deg);filter:grayscale(1) contrast(2.5) blur(0)}14%{opacity:.16}24%{opacity:.86;transform:translate(-51%,-45%) scale(.96)}35%{opacity:.38}48%{opacity:.95;transform:translate(-50%,-46%) scale(1.02)}66%{opacity:.72}82%{opacity:.9}100%{opacity:0;transform:translate(-50%,-46%) scale(1.08);filter:grayscale(1) contrast(3) blur(3px)}}
 @media(prefers-reduced-motion:reduce){body.signal-face-show .signal-face{animation:none;opacity:0}}
 
@@ -108,11 +108,12 @@ body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.3
 <h1 class="pulse">اهرب بسرعة... اجريييي!</h1><p id="endNote">إنت اخترت الخروج. اقفل الصفحة لو حابب تنهي التجربة.</p><button id="leave">الخروج من التجربة</button>
 </section></main>
 <script>
-(()=>{const $=id=>document.getElementById(id),screens=['intro','question','next','ending'];let started=false;
+(()=>{const $=id=>document.getElementById(id),screens=['intro','question','next','ending'];let started=false;document.body.classList.remove('signal-face-show');
 function show(id){screens.forEach(name=>$(name).classList.toggle('hidden',name!==id))}
 function play(id){const a=$(id);if(!a)return;a.pause();a.currentTime=0;a.volume=.92;const p=a.play();if(p&&p.catch)p.catch(()=>{})}
 function speakEscape(){
- const face=$('signal-face');
+ document.body.classList.remove('signal-face-show');
+ void $('signal-face').offsetWidth;
  document.body.classList.add('signal-face-show');
  play('voiceAudio');
  setTimeout(()=>document.body.classList.remove('signal-face-show'),3400);
