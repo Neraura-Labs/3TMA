@@ -36,10 +36,10 @@
         document.body.classList.add("intro-light-flicker");
         setTimeout(() => document.body.classList.remove("intro-light-flicker"), 520);
       }
-      signalGlitch();
+      signalGlitch();\n  introHaunting();
     }, delay);
   }
-  function startChapter() {
+  function introHaunting() {\n    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n    if (reduced) return;\n    const wait = 4200 + Math.random() * 5200;\n    setTimeout(() => {\n      if (!$("intro").classList.contains("hidden") && !document.hidden) {\n        const presence = Math.random() > .32;\n        const cls = presence ? "intro-presence-show" : "intro-warning-show";\n        document.body.classList.remove("intro-presence-show", "intro-warning-show");\n        void document.body.offsetWidth;\n        document.body.classList.add(cls);\n        setTimeout(() => document.body.classList.remove(cls), presence ? 1050 : 1300);\n      }\n      introHaunting();\n    }, wait);\n  }\n\n  function startChapter() {
     show("next");
     if (!chapterMounted && window.T3TChapter01) {
       chapterMounted = true;
