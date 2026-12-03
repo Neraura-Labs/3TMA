@@ -6,83 +6,7 @@
 <meta name="theme-color" content="#050609">
 <meta name="description" content="3TMA — تجربة رعب تفاعلية">
 <title>3TMA — التجربة الأولى</title>
-<style>
-:root{color-scheme:dark;--ink:#050609;--blood:#a20d25;--hot:#f02b45;--paper:#e8e5e3;--muted:#8b8990}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:Tahoma,Arial,sans-serif}body{min-height:100svh;overflow:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 3px,#d7d1d1 4px,transparent 5px);mix-blend-mode:overlay}
-body:after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at center,transparent 28%,#000 100%);opacity:.8}
-.noise{position:fixed;inset:-50%;z-index:9;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");animation:grain .16s steps(2) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
-.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,#241016 0,transparent 45%),linear-gradient(180deg,#08090d 0%,#09090d 48%,#030407 100%)}
-.ambient:before{content:"";position:absolute;left:50%;top:-20%;width:min(70vw,700px);height:120%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#17151b 48%,#17151b 52%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.36;filter:blur(24px)}
-.ambient:after{content:"";position:absolute;left:50%;bottom:-20%;width:1px;height:100%;background:#b21a31;box-shadow:0 0 55px 22px #8d1027;opacity:.13}
-
-/* SIGNAL LOST — rare, irregular analog transmission failures */
-.signal:before{will-change:transform}
-.signal:after{will-change:opacity}
-body.signal-drop .signal{opacity:1;filter:contrast(2.2) brightness(1.4)}
-body.signal-drop .ambient{filter:brightness(.35) contrast(1.8)}
-body.signal-drop .screen{animation:signalTear .16s steps(2) 5}
-body.signal-blackout:before,body.signal-blackout:after{opacity:0!important}
-body.signal-blackout .screen,body.signal-blackout .ambient,body.signal-blackout .signal,body.signal-blackout .noise{opacity:0!important}
-body.signal-white .signal{background:#e7e7e7;opacity:.96;mix-blend-mode:normal}
-body.signal-white .ambient{filter:brightness(3)}
-
-.signal-face{visibility:hidden;position:fixed;z-index:6;left:50%;top:50%;width:min(58vw,330px);height:min(72vh,430px);transform:translate(-50%,-46%) scale(.88);opacity:0;pointer-events:none;filter:grayscale(1) contrast(2.1) blur(.35px);background:
-radial-gradient(ellipse at 50% 22%,rgba(220,220,220,.32) 0 2%,transparent 20%),
-radial-gradient(ellipse at 34% 43%,rgba(0,0,0,.98) 0 5%,transparent 10%),
-radial-gradient(ellipse at 67% 43%,rgba(0,0,0,.98) 0 5%,transparent 10%),
-radial-gradient(ellipse at 50% 61%,rgba(0,0,0,.96) 0 3%,transparent 7%),
-radial-gradient(ellipse at 50% 76%,rgba(0,0,0,.98) 0 12%,transparent 18%),
-radial-gradient(ellipse at 50% 48%,rgba(170,165,165,.46) 0 22%,rgba(40,38,42,.36) 42%,transparent 68%);
--webkit-mask-image:radial-gradient(ellipse at center,#000 0 42%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 0 42%,transparent 74%)}
-.signal-face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.22) 4px,transparent 5px);mix-blend-mode:screen;opacity:.8}
-.signal-face:after{content:"";position:absolute;inset:8% 15%;background:linear-gradient(90deg,transparent 0 28%,rgba(255,255,255,.16) 45%,transparent 65%);filter:blur(12px);transform:skewY(-8deg)}
-body.signal-face-show .signal-face{visibility:visible;animation:faceIn 3.4s steps(7) both}
-@keyframes faceIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.7) skewX(8deg);filter:grayscale(1) contrast(3) blur(5px)}8%{opacity:.92;transform:translate(-48%,-47%) scale(1.03) skewX(-4deg);filter:grayscale(1) contrast(2.5) blur(0)}14%{opacity:.16}24%{opacity:.86;transform:translate(-51%,-45%) scale(.96)}35%{opacity:.38}48%{opacity:.95;transform:translate(-50%,-46%) scale(1.02)}66%{opacity:.72}82%{opacity:.9}100%{opacity:0;transform:translate(-50%,-46%) scale(1.08);filter:grayscale(1) contrast(3) blur(3px)}}
-@media(prefers-reduced-motion:reduce){body.signal-face-show .signal-face{animation:none;opacity:0}}
-
-.signal-message{position:fixed;z-index:10;left:50%;top:16%;transform:translate(-50%,-50%);font:700 clamp(19px,5vw,34px)/1.2 'Courier New',monospace;letter-spacing:.22em;color:#eee;text-shadow:2px 0 #8d1027,-2px 0 #24516b;opacity:0;pointer-events:none;white-space:nowrap}
-body.signal-text .signal-message{animation:signalText .85s steps(2) both}
-@keyframes signalTear{0%{transform:translate(0)}20%{transform:translate(-12px,2px) skewX(2deg)}40%{transform:translate(8px,-3px) skewX(-3deg)}60%{transform:translate(-5px,1px)}80%{transform:translate(11px,-2px)}100%{transform:translate(0)}}
-@keyframes signalText{0%{opacity:0;clip-path:inset(45% 0 45% 0);transform:translate(-50%,-50%) skewX(12deg)}12%,28%{opacity:1;clip-path:inset(0);transform:translate(-50%,-50%) skewX(-5deg)}29%,43%{opacity:0}44%,70%{opacity:.9;clip-path:inset(10% 0 20% 0)}100%{opacity:0;clip-path:inset(50% 0 50% 0)}}
-@media(prefers-reduced-motion:reduce){body.signal-drop .screen{animation:none}}
-
-.signal{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.52;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(210,220,230,.055) 3px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.018) 18px,transparent 19px);animation:signalDrift .19s steps(3) infinite}
-.signal:before{content:"";position:absolute;inset:-20%;background:repeating-radial-gradient(ellipse at 40% 50%,rgba(255,255,255,.16) 0 1px,transparent 1px 3px);opacity:.25;transform:translate3d(0,0,0);animation:snowShift .12s steps(2) infinite}
-.signal:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 18%,rgba(255,255,255,.13) 19%,transparent 20% 48%,rgba(255,255,255,.08) 49%,transparent 51%),linear-gradient(90deg,transparent 0 12%,rgba(255,255,255,.08) 13%,transparent 14% 78%,rgba(255,255,255,.06) 79%,transparent 80%);opacity:0;animation:signalFlicker 3.7s steps(1) infinite}
-@keyframes signalDrift{0%{transform:translateY(0) skewX(0)}33%{transform:translateY(2px) skewX(.15deg)}66%{transform:translateY(-2px) skewX(-.2deg)}100%{transform:translateY(1px)}}
-@keyframes snowShift{0%{transform:translate(1%,0)}25%{transform:translate(-1%,1%)}50%{transform:translate(2%,-1%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,2%)}}
-@keyframes signalFlicker{0%,4%,7%,31%,32%,66%,69%,92%,100%{opacity:0}5%,6%,33%,34%,67%,68%,93%{opacity:.7}94%{opacity:.18}}
-body:has(#shock.show) .signal{opacity:.95;filter:contrast(1.8)}body:has(#shock.show) .noise{opacity:.42}
-.screen{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:24px}
-.card{width:min(100%,590px);position:relative;text-align:center;padding:clamp(32px,7vw,64px) clamp(23px,6vw,54px);background:linear-gradient(145deg,rgba(17,17,22,.88),rgba(5,6,9,.94));border:1px solid #39343a;box-shadow:0 30px 110px #000,inset 0 0 50px #ffffff05;backdrop-filter:blur(9px)}
-.card:before,.card:after{content:"";position:absolute;width:22px;height:22px;border-color:#8d2638;opacity:.8}
-.card:before{top:-1px;right:-1px;border-top:1px solid;border-right:1px solid}.card:after{bottom:-1px;left:-1px;border-bottom:1px solid;border-left:1px solid}
-.mark{direction:ltr;color:#8d858a;font-size:10px;letter-spacing:.48em;margin-bottom:38px}
-.status{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:24px;color:#77747d;font-size:10px;letter-spacing:.12em}.status i{width:6px;height:6px;border-radius:50%;background:#a51a31;box-shadow:0 0 12px #ef2444;animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.2}}
-h1{font-size:clamp(29px,6.5vw,48px);line-height:1.55;font-weight:500;letter-spacing:-1px;margin:0 0 14px}
-p{max-width:410px;margin:0 auto 32px;color:#aaa5aa;font-size:14px;line-height:2.2}
-button{font:inherit;min-width:158px;padding:15px 25px;border:1px solid #55505a;background:#15151b;color:#eee;cursor:pointer;letter-spacing:.02em;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
-button:hover{transform:translateY(-2px);border-color:#aaa}button:focus-visible{outline:2px solid white;outline-offset:4px}button:disabled{opacity:.5;cursor:wait;transform:none}
-.primary{border-color:#8e1a30;background:linear-gradient(135deg,#751024,#390b17);box-shadow:0 0 35px #7b0d242b}.primary:hover{background:linear-gradient(135deg,#a31530,#4b0c1b);border-color:#e13b54;box-shadow:0 0 42px #b010304c}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.refuse{color:#d8b9bf;border-color:#65404a}.tiny{margin-top:34px;color:#625e67;font-size:10px;letter-spacing:.08em}.hidden{display:none!important}
-#intro .card{animation:fadeIn 1.4s ease both}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#shock{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:#010103;opacity:0;pointer-events:none;overflow:hidden}#shock.show{animation:flash 1.55s steps(1) forwards}
-#shock:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#6b1823 0,transparent 37%);opacity:.4}
-.entity{position:relative;width:min(88vw,500px);height:min(95svh,690px);filter:contrast(1.5) brightness(.72);background:radial-gradient(ellipse at 50% 38%,#777 0,#29252a 22%,#08080b 62%);clip-path:polygon(23% 0,77% 0,100% 32%,84% 100%,16% 100%,0 32%);transform:scale(1.18)}
-.entity:before{content:"";position:absolute;inset:8% 4% 0;background:radial-gradient(ellipse at 34% 37%,#e8dfdc 0 2.4%,#08080a 3.5% 10%,transparent 11%),radial-gradient(ellipse at 66% 37%,#e8dfdc 0 2.4%,#08080a 3.5% 10%,transparent 11%),radial-gradient(ellipse at 50% 70%,#020203 0 13%,transparent 14%),linear-gradient(90deg,transparent 15%,#8b7c7c 48%,#120f13 70%,transparent 86%);opacity:.9}
-.entity:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#000 5px 7px);mix-blend-mode:multiply}
-@keyframes flash{0%{opacity:0}7%{opacity:1}12%{opacity:.12}17%{opacity:1}23%{opacity:.02}29%{opacity:1}100%{opacity:1}}
-body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.36}
-@keyframes jolt{0%{transform:translate(0)}25%{transform:translate(9px,-4px)}50%{transform:translate(-7px,3px)}75%{transform:translate(4px,5px)}100%{transform:translate(0)}}
-#question .card{border-color:#692033;box-shadow:0 0 90px #8e102d30,0 30px 110px #000}#question h1{color:#f0dfe2;text-shadow:0 0 28px #b31336}#question .status{color:#a47d86}
-#ending{background:radial-gradient(ellipse at center,#260812 0,#08090d 65%)}#ending h1{color:#ff435c;text-shadow:0 0 32px #c50e31}.pulse{animation:pulse 1.15s infinite}
-@keyframes pulse{50%{opacity:.65;text-shadow:0 0 44px #ff173c}}
-@media(max-width:480px){.screen{padding:17px}.card{padding:35px 20px}.mark{margin-bottom:30px}.actions button{flex:1;min-width:125px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 <div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="signal-message" aria-hidden="true">NO SIGNAL</div><div class="signal-face" aria-hidden="true"></div>
@@ -107,39 +31,6 @@ body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.3
 <div class="mark">3TMA / CONNECTION LOST</div><div class="status"><i></i> فشل الاتصال</div>
 <h1 class="pulse">اهرب بسرعة... اجريييي!</h1><p id="endNote">إنت اخترت الخروج. اقفل الصفحة لو حابب تنهي التجربة.</p><button id="leave">الخروج من التجربة</button>
 </section></main>
-<script>
-(()=>{const $=id=>document.getElementById(id),screens=['intro','question','next','ending'];let started=false;document.body.classList.remove('signal-face-show');
-function show(id){screens.forEach(name=>$(name).classList.toggle('hidden',name!==id))}
-function play(id){const a=$(id);if(!a)return;a.pause();a.currentTime=0;a.volume=.92;const p=a.play();if(p&&p.catch)p.catch(()=>{})}
-function speakEscape(){
- document.body.classList.remove('signal-face-show');
- void $('signal-face').offsetWidth;
- document.body.classList.add('signal-face-show');
- play('voiceAudio');
- setTimeout(()=>document.body.classList.remove('signal-face-show'),3400);
-}
-function signalGlitch(){
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced)return;
- const delay=5200+Math.random()*7200;
- setTimeout(()=>{
-  if(document.hidden){signalGlitch();return}
-  const body=document.body;
-  body.classList.add('signal-drop');
-  setTimeout(()=>body.classList.add('signal-text'),180);
-  setTimeout(()=>body.classList.add('signal-blackout'),720);
-  setTimeout(()=>{body.classList.remove('signal-blackout');body.classList.add('signal-white')},900);
-  setTimeout(()=>body.classList.remove('signal-white'),980);
-  setTimeout(()=>{body.classList.remove('signal-drop','signal-text','signal-face-show');signalGlitch()},1550+Math.random()*500);
- },delay);
-}
-signalGlitch();
-$('start').addEventListener('click',()=>{if(started)return;started=true;$('start').disabled=true;$('start').textContent='...';setTimeout(()=>{document.body.classList.add('glitch');$('shock').classList.add('show');play('jumpAudio');setTimeout(()=>{$('shock').classList.remove('show');document.body.classList.remove('glitch');show('question')},1600)},900)});
-$('accept').addEventListener('click',()=>show('next'));
-$('refuse').addEventListener('click',()=>{show('ending');play('jumpAudio');setTimeout(speakEscape,1050)});
-$('back').addEventListener('click',()=>{started=false;$('start').disabled=false;$('start').textContent='ابدأ التجربة';show('intro')});
-$('leave').addEventListener('click',()=>{window.close();$('endNote').textContent='المتصفح منع إغلاق الصفحة تلقائيًا. اقفل التبويب يدويًا لإنهاء التجربة.';$('leave').textContent='تم';$('leave').disabled=true});
-})();
-</script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
