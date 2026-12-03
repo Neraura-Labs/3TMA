@@ -43,7 +43,10 @@
     show("next");
     if (!chapterMounted && window.T3TChapter01) {
       chapterMounted = true;
-      window.T3TChapter01.mount($("chapter-root"), () => {
+      const oldRoot = $("chapter-root");
+      const freshRoot = oldRoot.cloneNode(false);
+      oldRoot.replaceWith(freshRoot);
+      window.T3TChapter01.mount(freshRoot, () => {
         chapterMounted = false;
         started = false;
         $("start").disabled = false;
