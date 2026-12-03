@@ -38,7 +38,7 @@
       nodes=[staticBurst(.65,.18*vol,2600),oscillator(43,.6,.08*vol,"sawtooth",31)];
     }else if(group==="operator"){
       // Deliberately non-verbal radio interference until a real recorded performance is added.
-      nodes=[staticBurst(name==="warning"?.8:.48,.12*vol, name==="warning"?1250:1900),oscillator(name==="doubt"?39:52,.8,.07*vol,"sine",name==="doubt"?24:34,.08)];
+      nodes=[staticBurst(name==="warning" ? 0.8 : 0.48,.12*vol, name==="warning" ? 1250 : 1900),oscillator(name==="doubt"?39:52,.8,.07*vol,"sine",name==="doubt"?24:34,.08)];
     }else if(group==="ambience"&&name==="heartbeat"){
       nodes=[oscillator(48,.18,.1*vol,"sine",38),oscillator(42,.2,.08*vol,"sine",34,.28)];
     }else if(group==="ambience"&&name==="room"){
