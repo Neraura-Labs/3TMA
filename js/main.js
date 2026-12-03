@@ -11,16 +11,16 @@ function speakEscape(){
 function signalGlitch(){
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduced)return;
- const delay=5200+Math.random()*7200;
+ const delay=2600+Math.random()*4200;
  setTimeout(()=>{
-  if(document.hidden){signalGlitch();return}
-  const body=document.body;
-  body.classList.add('signal-drop');
-  setTimeout(()=>body.classList.add('signal-text'),180);
-  setTimeout(()=>body.classList.add('signal-blackout'),720);
-  setTimeout(()=>{body.classList.remove('signal-blackout');body.classList.add('signal-white')},900);
-  setTimeout(()=>body.classList.remove('signal-white'),980);
-  setTimeout(()=>{body.classList.remove('signal-drop','signal-text','signal-face-show');signalGlitch()},1550+Math.random()*500);
+  const introVisible=!$('intro').classList.contains('hidden');
+  if(introVisible&&!document.hidden){
+   document.body.classList.remove('intro-light-flicker');
+   void document.body.offsetWidth;
+   document.body.classList.add('intro-light-flicker');
+   setTimeout(()=>document.body.classList.remove('intro-light-flicker'),520);
+  }
+  signalGlitch();
  },delay);
 }
 signalGlitch();
