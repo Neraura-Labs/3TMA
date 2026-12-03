@@ -167,3 +167,30 @@ body.intro-presence-show #intro .intro-presence:after{animation:entityEyes 1.65s
 #intro .intro-warning{z-index:5;top:8%;font-size:clamp(12px,2.5vw,16px);letter-spacing:.12em;color:#f0d8dc;text-shadow:0 0 8px #ed163d,0 0 25px #a20d25}
 body.intro-warning-show #intro .intro-warning{animation:warningFlash 1.3s steps(2) both}
 @media(prefers-reduced-motion:reduce){#intro .intro-presence{display:none}}
+
+
+/* PSYCHOLOGICAL PRESENCE — almost missed, never a cartoon face */
+#intro .intro-presence{z-index:1;opacity:0;filter:blur(3px);mix-blend-mode:multiply}
+#intro .intro-presence:before{
+  right:-9%;top:4%;width:min(58vw,470px);height:94%;
+  background:
+    radial-gradient(ellipse at 52% 15%,rgba(0,0,0,.96) 0 10%,transparent 11%),
+    radial-gradient(ellipse at 49% 37%,rgba(0,0,0,.96) 0 20%,transparent 21%),
+    linear-gradient(100deg,transparent 0 17%,rgba(0,0,0,.94) 31% 68%,transparent 86%);
+  clip-path:polygon(40% 0,62% 0,72% 16%,100% 100%,0 100%,21% 19%);
+  filter:blur(5px);
+}
+#intro .intro-presence:after{display:none!important}
+body.intro-presence-show #intro .intro-presence{opacity:1;animation:barelyThere 2.1s ease-in-out both}
+body.intro-presence-show #intro .intro-presence:before{animation:none}
+body.intro-presence-show #intro .card{animation:none!important}
+@keyframes barelyThere{
+  0%,100%{opacity:0;transform:translateX(0)}
+  18%{opacity:.12;transform:translateX(-2px)}
+  36%{opacity:.2;transform:translateX(0)}
+  52%{opacity:.08;transform:translateX(2px)}
+  68%{opacity:.16;transform:translateX(0)}
+  84%{opacity:.04}
+}
+#intro .intro-warning{display:none!important}
+@media(prefers-reduced-motion:reduce){body.intro-presence-show #intro .intro-presence{display:none}}
