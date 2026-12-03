@@ -9,6 +9,9 @@
     mirror: { title:"المراية", body:"على البخار مكتوب: «إنت مش أول واحد يدخل». وتحت الجملة بصمات إيد من الناحية التانية للزجاج.", note:"في حد كان محبوس هنا قبلك." }
   };
   function mount(root, onExit) {
+    root.__chapterAbort?.abort();
+    const controller = new AbortController();
+    root.__chapterAbort = controller;
     const memory = window.T3TMemory;
     const audio = window.T3TAudio;
     let stage = "briefing", active = "", knocks = 0, threat = 0, solved = !!memory.get().flags.chapter01_solved;
@@ -108,7 +111,7 @@
       root.innerHTML='<div class="chapter-kicker">CHAPTER 01 / END OF FIRST CONTACT</div><div class="chapter-ending"><div class="ending-mark">13</div><p class="ending-label">تم حفظ التقدم</p><h1>'+(entered?"إنت رجعت لنفس المكان.":"الباب اتقفل... من الناحيتين.")+'</h1><p>'+(entered?"الأوضة اللي دخلتها هي نفس الأوضة. نفس المكتب. نفس التسجيل. بس المرة دي... فيه حد قاعد على الكرسي ووشه للحيطة.":"سمعت صوتك من جوه بيقول: «متفتحش لحد... حتى لو كان إنت». وبعدها النور طفى.")+'</p><div class="ending-divider"></div><p class="ending-small">الفصل الأول — انتهى الاتصال</p><button class="room-primary" data-action="finish">إنهاء الفصل</button></div>';
       play("operator","doubt",{volume:.7});
     }
-    root.addEventListener("click",event=>{
+    const handleClick = event=>{
       const button=event.target.closest("[data-action]"); if(!button||!root.contains(button))return;
       const action=button.dataset.action;
       if(action==="enter-room"){stage="room";renderRoom();play("ambience","room",{volume:.2,loop:true});return;}
@@ -118,8 +121,8 @@
       if(action==="door"){door();return;}
       if(action==="cross"){memory.choose("chapter01-final","cross");endScene();return;}
       if(action==="finish"){onExit&&onExit();return;}
-    });
-    root.addEventListener("submit",event=>{
+    };
+    const handleSubmit = event=>{
       if(event.target.dataset.form!=="door-code")return;
       event.preventDefault();
       const input=event.target.elements.code, error=$(".code-error",root);
@@ -133,7 +136,9 @@
         error.textContent="لأ... الرمز مش ده. راجع اللي سمعته.";
         input.value="";input.focus();play("operator","warning",{volume:.25});
       }
-    });
+    };
+    root.addEventListener("click",handleClick,{signal:controller.signal});
+    root.addEventListener("submit",handleSubmit,{signal:controller.signal});
     if(memory.hasClue("wall")&&memory.hasClue("drawer")&&memory.hasClue("tape")) solved=!!memory.get().flags.chapter01_solved;
     renderBriefing();
   }
