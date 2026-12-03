@@ -127,3 +127,27 @@ body.intro-light-flicker .ambient:before{animation:introBeamFlicker .48s steps(1
 .archive-stamp{margin:25px 0;padding:12px;border:1px solid #4d2733;color:#c58d99;text-align:center;font-size:11px;letter-spacing:.08em}
 @media(max-width:520px){.chapter-card{padding:24px 18px}.clue-grid{gap:7px}.clue-card{padding:12px 7px;min-height:105px}.clue-card strong{font-size:12px}.clue-card small{font-size:9px}.chapter-actions{grid-template-columns:1fr}.operator-line p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.operator-line.distorted{animation:none}}
+
+
+/* INTRO HORROR PASS — visible threat, not just a welcome card */
+#intro{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#16070c 0%,#07070b 47%,#010204 100%)}
+#intro .card{z-index:3;border-color:#55202c;background:linear-gradient(145deg,rgba(13,9,13,.91),rgba(2,3,6,.97));box-shadow:0 25px 100px #000,0 0 55px #8d10251c,inset 0 0 55px #9d18300b}
+#intro .status{color:#b16b79;text-shadow:0 0 12px #a20d25}
+#intro h1{color:#f0e5e7;text-shadow:0 0 22px #a20d2555}
+#intro p{color:#c0b2b7}
+.intro-presence{position:absolute;z-index:1;pointer-events:none;left:50%;top:50%;width:min(88vw,620px);height:min(92svh,760px);transform:translate(-50%,-47%);opacity:0;filter:blur(1px) contrast(1.5);transition:opacity .12s}
+.intro-presence:before{content:"";position:absolute;left:50%;top:7%;width:42%;height:88%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 18%,#09080b 0 17%,transparent 18%),radial-gradient(ellipse at 50% 42%,#100d12 0 26%,transparent 27%),linear-gradient(90deg,transparent 0 16%,#0a080c 30% 70%,transparent 84%);clip-path:polygon(34% 0,66% 0,82% 19%,100% 100%,0 100%,18% 19%);filter:drop-shadow(0 0 34px #8b102b55)}
+.intro-presence:after{content:"";position:absolute;left:50%;top:25%;width:30%;height:5%;transform:translateX(-50%);background:radial-gradient(ellipse at 20% 50%,#d6a5a5 0 3%,#8f1028 4% 10%,transparent 17%),radial-gradient(ellipse at 80% 50%,#d6a5a5 0 3%,#8f1028 4% 10%,transparent 17%);filter:blur(1px);opacity:.9}
+.intro-presence i,.intro-presence b{position:absolute;top:26%;width:8%;height:2px;background:#e8b2b8;box-shadow:0 0 12px 5px #b20d32;z-index:2}
+.intro-presence i{left:39%}.intro-presence b{right:39%}
+body.intro-presence-show .intro-presence{opacity:.9;animation:presenceLurch .95s steps(3) both}
+body.intro-presence-show #intro .card{animation:introHit .24s steps(2) 2}
+@keyframes presenceLurch{0%{opacity:0;transform:translate(-50%,-47%) scale(.88)}12%{opacity:.95;transform:translate(-51%,-48%) scale(1.03)}28%{opacity:.25}42%{opacity:.92;transform:translate(-49%,-47%) scale(1)}65%{opacity:.78}100%{opacity:0;transform:translate(-50%,-46%) scale(1.07)}}
+@keyframes introHit{0%{transform:translate(0)}30%{transform:translate(5px,-2px)}60%{transform:translate(-4px,2px)}100%{transform:translate(0)}}
+.intro-warning{position:absolute;z-index:2;top:12%;left:50%;transform:translateX(-50%);font:700 11px Tahoma,Arial,sans-serif;letter-spacing:.2em;color:#a20d25;text-shadow:0 0 14px #d10d36;opacity:0;pointer-events:none;white-space:nowrap}
+body.intro-warning-show .intro-warning{animation:warningFlash 1.2s steps(2) both}
+@keyframes warningFlash{0%,100%{opacity:0}12%,24%,52%{opacity:.95}18%,40%{opacity:.12}65%{opacity:.7}}
+body.intro-light-flicker #intro .card{filter:brightness(.76) contrast(1.25)}
+body.intro-light-flicker .signal{opacity:.92;filter:contrast(2.4) brightness(1.5)}
+@media(max-width:480px){.intro-presence{width:100vw}.intro-warning{top:9%;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.intro-presence,.intro-warning{display:none}}
