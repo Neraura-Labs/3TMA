@@ -2,47 +2,85 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050609">
-<meta name="description" content="عتمة — تجربة رعب تفاعلية">
-<title>عتمة — ما لا تراه... قد يراك.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<meta name="description" content="عَتْمَة — تجربة رعب تفاعلية">
+<title>عَتْمَة | الشقة رقم 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="signal-face" aria-hidden="true"></div>
-<audio id="jumpAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/72cf5a17-79a7-4d15-9f68-40743b9449ab.wav"></audio>
-<audio id="voiceAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/584bdb56-47a6-4fb2-806a-b1d7709e0ebb.wav"></audio>
-<main class="screen" id="profile">
-<section class="card profile-card">
-<div class="profile-mark">3TMA / ENTRY CHECK</div><div class="status"><i></i> قبل ما نبدأ</div>
-<h1>خلّينا نتعرّف عليك.</h1><p>اكتب البيانات دي عشان نجهّزلك التجربة المناسبة.</p>
-<form id="profile-form" class="profile-form">
-<label for="visitor-name">اسمك</label><input id="visitor-name" name="name" type="text" maxlength="32" autocomplete="given-name" placeholder="اكتب اسمك" required>
-<label for="visitor-age">سنك</label><input id="visitor-age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="اكتب سنك" required>
-<label for="visitor-gender">الجنس</label><select id="visitor-gender" name="gender" required><option value="" selected disabled>اختار</option><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option><option value="أفضل عدم التحديد">أفضل عدم التحديد</option></select>
-<p class="profile-error" id="profile-error" aria-live="polite"></p><button class="primary" type="submit">كمل</button>
-</form></section></main>
-<main class="screen hidden" id="kids"><section class="kids-card">
-<div class="balloon balloon-one"></div><div class="balloon balloon-two"></div><div class="balloon balloon-three"></div><div class="kids-sun"></div>
-<h1>أهلاً بيك يا <span id="kids-name">صاحبنا</span>!</h1><p>النهارده مفيش رعب... النهارده لعب وبس! 🎈</p>
-<div class="playground" aria-hidden="true"><div class="slide"><div class="slide-top"></div><div class="slide-lane"></div><div class="slide-foot"></div></div><div class="swing"><div class="swing-bar"></div><div class="swing-rope left"></div><div class="swing-rope right"></div><div class="swing-seat"></div></div><div class="ball-pit"><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="kids-ground"></div><div class="kids-caption">الملعب مفتوح... استمتع بوقتك! 🌈</div></section></main>
-<main class="screen hidden" id="intro"><div class="intro-presence" aria-hidden="true"><i></i><b></b></div><div class="intro-warning" aria-hidden="true">ماتلفتش ضهرك</div><section class="card">
-<div class="horror-logo-wrap"><img class="horror-logo" src="assets/atma-logo.png.png" alt="عتمة"></div><div class="status"><i></i> اتصال غير مستقر</div><div class="welcome-line" id="welcome-line"></div>
-<h1>مجرد تجربة صغيرة.</h1><p>مفيش حاجة تقلق...<br>خد وقتك، ولما تكون مستعد ابدأ.</p>
-<button class="primary" id="start">ابدأ التجربة</button><div class="tiny">لأفضل تجربة، استخدم سماعات الرأس وارفع الصوت بمستوى مريح</div>
-</section></main>
-<div id="shock" aria-hidden="true"><div class="entity"></div></div>
-<main class="screen hidden" id="question"><section class="card">
-<div class="status"><i></i> تم رصد وجود غير معروف</div>
-<h1>متأكد إنك عايز تكمل؟</h1><p>اللي شوفته لسه البداية.</p>
-<div class="actions"><button class="primary" id="accept">موافق</button><button class="refuse" id="refuse">مش موافق</button></div>
-</section></main>
-<main class="screen hidden" id="next"><section class="card chapter-card" id="chapter-root" aria-live="polite"></section></main>
-<main class="screen hidden" id="ending"><section class="card">
-<div class="mark">3TMA / CONNECTION LOST</div><div class="status"><i></i> فشل الاتصال</div>
-<h1 class="pulse">اهرب بسرعة... اجريييي!</h1><p id="endNote">إنت اخترت الخروج. اقفل الصفحة لو حابب تنهي التجربة.</p><button id="leave">الخروج من التجربة</button>
-</section></main>
+<div class="film-grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<main id="experience" class="experience">
+  <section id="opening" class="scene scene-opening" aria-live="polite">
+    <div class="scene-code">3TMA <span>///</span> INCOMING</div>
+    <div class="phone-glow" aria-hidden="true"></div>
+    <div class="opening-content">
+      <div class="eyebrow">رسالة واردة · رقم غير معروف</div>
+      <div class="message-time">03:17 AM</div>
+      <h1 class="opening-title">عَتْمَة</h1>
+      <p class="opening-subtitle">ما لا تراه... قد يراك.</p>
+      <div class="message-preview" id="message-preview">
+        <span class="message-dot"></span>
+        <span>وصلك تسجيل صوتي</span>
+        <span class="message-duration">00:17</span>
+      </div>
+      <button class="action-button" id="open-message">افتح الرسالة</button>
+      <p class="microcopy">يفضّل استخدام السماعات · التجربة تحتوي على مؤثرات صوتية مفاجئة</p>
+    </div>
+    <div class="screen-edge" aria-hidden="true"></div>
+  </section>
+
+  <section id="recording" class="scene scene-recording is-hidden" aria-live="polite">
+    <div class="scene-code">UNKNOWN CALLER <span>///</span> 00:17</div>
+    <div class="recording-center">
+      <div class="recording-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="recording-label">تسجيل صوتي مسترجع</div>
+      <div class="waveform" id="waveform" aria-hidden="true"></div>
+      <p class="recording-transcript" id="transcript">«لو إنت سامع التسجيل ده... يبقى أنا فشلت أخرج.»</p>
+      <p class="recording-second is-hidden" id="transcript-second">«اسمعني كويس... مهما سمعت صوتي ورا الباب، متفتحش.»</p>
+      <button class="action-button is-hidden" id="continue-recording">كمّل</button>
+    </div>
+    <div class="bottom-warning">لا ترد على أي صوت تعرفه.</div>
+  </section>
+
+  <section id="choice" class="scene scene-choice is-hidden" aria-live="polite">
+    <div class="scene-code">MESSAGE RECEIVED <span>///</span> 03:18 AM</div>
+    <div class="chat-thread">
+      <div class="incoming-message">إنت فين دلوقتي؟</div>
+      <div class="choice-prompt">الرسالة مستنية ردك.</div>
+      <div class="choice-actions">
+        <button class="choice-button" data-answer="home">أنا في البيت</button>
+        <button class="choice-button" data-answer="who">إنت مين؟</button>
+      </div>
+    </div>
+    <div class="bottom-warning">الردود بتغيّر اللي هيحصل بعد كده.</div>
+  </section>
+
+  <section id="door" class="scene scene-door is-hidden" aria-live="polite">
+    <div class="hallway" aria-hidden="true">
+      <div class="hall-ceiling"></div><div class="hall-wall left"></div><div class="hall-wall right"></div>
+      <div class="hall-floor"></div><div class="hall-door"><div class="door-frame"><div class="door-panel"></div><div class="door-handle"></div></div></div>
+      <div class="door-shadow" id="door-shadow"></div>
+      <div class="hall-light"></div>
+    </div>
+    <div class="door-copy">
+      <div class="eyebrow" id="door-eyebrow">اتصال غير معروف</div>
+      <h2 id="door-heading">استنى...</h2>
+      <p id="door-line">فيه صوت جاي من ورا الباب.</p>
+      <button class="action-button" id="look-door">بص من العين السحرية</button>
+      <button class="text-action is-hidden" id="ignore-door">ابعد عن الباب</button>
+    </div>
+    <div class="bottom-warning" id="door-warning">خليك هادي. متعملش صوت.</div>
+  </section>
+
+  <section id="chapter" class="scene scene-chapter is-hidden">
+    <div class="chapter-shell" id="chapter-root"></div>
+  </section>
+</main>
 <script src="js/systems/memory-system.js" defer></script>
 <script src="js/systems/audio-engine.js" defer></script>
 <script src="js/chapters/chapter-01.js" defer></script>
