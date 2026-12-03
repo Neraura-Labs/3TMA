@@ -54,14 +54,13 @@
     const delay = 2600 + Math.random() * 4200;
     setTimeout(() => {
       const introVisible = !$("intro").classList.contains("hidden");
-      if (introVisible && !document.hidden) {
+      if (introVisible && !document.hidden && !started) {
         document.body.classList.remove("intro-light-flicker");
         void document.body.offsetWidth;
         document.body.classList.add("intro-light-flicker");
         setTimeout(() => document.body.classList.remove("intro-light-flicker"), 520);
       }
-      show("profile");
-  signalGlitch();
+      if (!started) signalGlitch();
     }, delay);
   }
   function introHaunting(first = true) {
@@ -139,6 +138,7 @@
     }, 31000);
   }
 
+  show("profile");
   signalGlitch();
   introHaunting();
   introBehavior();
