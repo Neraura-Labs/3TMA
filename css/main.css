@@ -89,3 +89,41 @@ body.intro-light-flicker .ambient:before{animation:introBeamFlicker .48s steps(1
 .horror-logo-wrap:after{content:"";position:absolute;left:13%;right:10%;top:calc(100% - 28px);height:43px;background:linear-gradient(180deg,#8f1024 0 18%,transparent 19%),radial-gradient(ellipse at 12% 8%,#a20d25 0 4px,transparent 5px),radial-gradient(ellipse at 37% 5%,#bd1732 0 3px,transparent 4px),radial-gradient(ellipse at 68% 8%,#8f1024 0 5px,transparent 6px),radial-gradient(ellipse at 91% 6%,#a20d25 0 3px,transparent 4px);background-repeat:no-repeat;clip-path:polygon(0 0,100% 0,100% 12%,91% 12%,89% 82%,85% 100%,82% 82%,81% 15%,69% 15%,67% 64%,63% 84%,60% 64%,59% 13%,39% 13%,37% 100%,33% 100%,31% 13%,17% 13%,15% 58%,11% 76%,8% 58%,7% 13%,0 13%);filter:drop-shadow(0 4px 5px #a20d25);transform-origin:top;animation:bloodFall 2.6s ease-in infinite}
 @media(max-width:480px){.horror-logo-wrap{margin-bottom:24px}.horror-logo{max-height:155px}}
 @media(prefers-reduced-motion:reduce){.horror-logo,.horror-logo-wrap:before,.horror-logo-wrap:after{animation:none}}
+
+
+/* CHAPTER 01 — THE FIRST CONTACT */
+.chapter-card{width:min(100%,680px);max-height:min(88svh,820px);overflow-y:auto;text-align:right;padding:clamp(25px,5vw,48px)}
+.chapter-kicker{direction:ltr;text-align:left;color:#8d858a;font:10px/1.5 "Courier New",monospace;letter-spacing:.28em;margin-bottom:22px}
+.chapter-kicker span{color:#a20d25}
+.chapter-status{display:flex;align-items:center;gap:9px;color:#a6a0a6;font-size:11px;margin-bottom:20px}
+.chapter-status i{width:6px;height:6px;border-radius:50%;background:#a51a31;box-shadow:0 0 12px #ef2444;animation:blink 2s infinite}
+.chapter-status.danger{color:#e7a6b1}
+.chapter-card h1{font-size:clamp(27px,5vw,42px);margin-bottom:12px}
+.chapter-copy{max-width:none;margin:0 0 24px;color:#aaa5aa;font-size:14px;line-height:2.1}
+.operator-line{position:relative;margin:24px 0;padding:20px 20px 17px;border-right:2px solid #8d1b32;background:linear-gradient(100deg,rgba(100,12,31,.06),rgba(100,12,31,.22));box-shadow:inset -18px 0 35px #8d10200b}
+.operator-line>span{display:block;direction:ltr;text-align:left;color:#b77b87;font:10px "Courier New",monospace;letter-spacing:.14em}
+.operator-line p{max-width:none;margin:13px 0 0;color:#eee1e4;font-size:16px;line-height:2.2}
+.operator-line.distorted{border-color:#e02a47;animation:operatorSignal 4s steps(1) infinite}
+@keyframes operatorSignal{0%,90%,100%{filter:none;transform:none}92%{filter:blur(.5px);transform:translateX(2px)}94%{filter:contrast(1.7);transform:translateX(-2px)}}
+.chapter-note{margin:0 0 20px;color:#77717a;font-size:11px}
+.chapter-card>.primary,.chapter-actions button,.code-form button{width:100%;min-width:0}
+.clue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.clue-card{min-width:0;min-height:112px;padding:14px 9px;text-align:right;display:flex;flex-direction:column;gap:8px;background:#101015;border-color:#37323a}
+.clue-card b{color:#a02a40;font:11px "Courier New",monospace;direction:ltr;text-align:left}
+.clue-card strong{font-size:14px;font-weight:600}
+.clue-card small{font-size:10px;color:#88818a;line-height:1.6}
+.clue-card.found{border-color:#7e2639;background:linear-gradient(145deg,#211018,#111015)}
+.clue-card.found small{color:#d38b99}
+.clue-result{min-height:62px;margin:0 0 18px;padding:14px 16px;border:1px dashed #45333b;color:#aaa1a6;font-size:12px;line-height:2}
+.clue-result strong{color:#e5cbd1}
+.chapter-card button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.code-form{max-width:340px;margin:25px auto;text-align:center}
+.code-form label{display:block;color:#aaa;font-size:12px;margin-bottom:12px}
+.code-form input{width:100%;padding:17px;border:1px solid #623043;background:#09090d;color:#f7e8eb;text-align:center;font:700 27px "Courier New",monospace;letter-spacing:.5em;outline:none}
+.code-form input:focus{border-color:#c22a48;box-shadow:0 0 22px #9f18332b}
+.code-error{min-height:25px;margin:8px 0 12px;color:#f06b80;font-size:11px}
+.text-button{display:block;min-width:0;margin:12px auto 0;border:0;background:transparent;color:#a69ba1;font-size:12px}
+.chapter-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.archive-stamp{margin:25px 0;padding:12px;border:1px solid #4d2733;color:#c58d99;text-align:center;font-size:11px;letter-spacing:.08em}
+@media(max-width:520px){.chapter-card{padding:24px 18px}.clue-grid{gap:7px}.clue-card{padding:12px 7px;min-height:105px}.clue-card strong{font-size:12px}.clue-card small{font-size:9px}.chapter-actions{grid-template-columns:1fr}.operator-line p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.operator-line.distorted{animation:none}}
