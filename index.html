@@ -12,8 +12,23 @@
 <div class="ambient" aria-hidden="true"></div><div class="signal" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="signal-face" aria-hidden="true"></div>
 <audio id="jumpAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/72cf5a17-79a7-4d15-9f68-40743b9449ab.wav"></audio>
 <audio id="voiceAudio" preload="auto" src="https://assets.1tapedit.com/outputs/fef76d66-6a37-4237-8177-396db89907af/584bdb56-47a6-4fb2-806a-b1d7709e0ebb.wav"></audio>
-<main class="screen" id="intro"><div class="intro-presence" aria-hidden="true"><i></i><b></b></div><div class="intro-warning" aria-hidden="true">ماتلفتش ضهرك</div><section class="card">
-<div class="horror-logo-wrap"><img class="horror-logo" src="assets/atma-logo.png.png" alt="عتمة"></div><div class="status"><i></i> اتصال غير مستقر</div>
+<main class="screen" id="profile">
+<section class="card profile-card">
+<div class="profile-mark">3TMA / ENTRY CHECK</div><div class="status"><i></i> قبل ما نبدأ</div>
+<h1>خلّينا نتعرّف عليك.</h1><p>اكتب البيانات دي عشان نجهّزلك التجربة المناسبة.</p>
+<form id="profile-form" class="profile-form">
+<label for="visitor-name">اسمك</label><input id="visitor-name" name="name" type="text" maxlength="32" autocomplete="given-name" placeholder="اكتب اسمك" required>
+<label for="visitor-age">سنك</label><input id="visitor-age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="اكتب سنك" required>
+<label for="visitor-gender">الجنس</label><select id="visitor-gender" name="gender" required><option value="" selected disabled>اختار</option><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option><option value="أفضل عدم التحديد">أفضل عدم التحديد</option></select>
+<p class="profile-error" id="profile-error" aria-live="polite"></p><button class="primary" type="submit">كمل</button>
+</form></section></main>
+<main class="screen hidden" id="kids"><section class="kids-card">
+<div class="balloon balloon-one"></div><div class="balloon balloon-two"></div><div class="balloon balloon-three"></div><div class="kids-sun"></div>
+<h1>أهلاً بيك يا <span id="kids-name">صاحبنا</span>!</h1><p>النهارده مفيش رعب... النهارده لعب وبس! 🎈</p>
+<div class="playground" aria-hidden="true"><div class="slide"><div class="slide-top"></div><div class="slide-lane"></div><div class="slide-foot"></div></div><div class="swing"><div class="swing-bar"></div><div class="swing-rope left"></div><div class="swing-rope right"></div><div class="swing-seat"></div></div><div class="ball-pit"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="kids-ground"></div><div class="kids-caption">الملعب مفتوح... استمتع بوقتك! 🌈</div></section></main>
+<main class="screen hidden" id="intro"><div class="intro-presence" aria-hidden="true"><i></i><b></b></div><div class="intro-warning" aria-hidden="true">ماتلفتش ضهرك</div><section class="card">
+<div class="horror-logo-wrap"><img class="horror-logo" src="assets/atma-logo.png.png" alt="عتمة"></div><div class="status"><i></i> اتصال غير مستقر</div><div class="welcome-line" id="welcome-line"></div>
 <h1>مجرد تجربة صغيرة.</h1><p>مفيش حاجة تقلق...<br>خد وقتك، ولما تكون مستعد ابدأ.</p>
 <button class="primary" id="start">ابدأ التجربة</button><div class="tiny">لأفضل تجربة، استخدم سماعات الرأس وارفع الصوت بمستوى مريح</div>
 </section></main>
