@@ -73,3 +73,27 @@ body.glitch .screen{animation:jolt .11s steps(2) 9}body.glitch .noise{opacity:.3
 @keyframes pulse{50%{opacity:.65;text-shadow:0 0 44px #ff173c}}
 @media(max-width:480px){.screen{padding:17px}.card{padding:35px 20px}.mark{margin-bottom:30px}.actions button{flex:1;min-width:125px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* INTRO ATMOSPHERE: static only, subtle power flicker, breathing card */
+#intro .card{animation:introCardBreathe 3.8s ease-in-out infinite}
+@keyframes introCardBreathe{
+  0%,100%{transform:scale(1);box-shadow:0 30px 110px #000,inset 0 0 50px #ffffff05}
+  50%{transform:scale(1.012);box-shadow:0 30px 110px #000,0 0 34px #9d24352b,inset 0 0 55px #ffffff09}
+}
+body.intro-light-flicker .ambient{animation:introPowerFlicker .48s steps(1) both}
+@keyframes introPowerFlicker{
+  0%,100%{filter:brightness(1)}
+  9%{filter:brightness(.91)}
+  17%{filter:brightness(1.08)}
+  24%{filter:brightness(.96)}
+  39%{filter:brightness(1.12)}
+  44%{filter:brightness(.9)}
+  58%{filter:brightness(1.04)}
+  72%{filter:brightness(.94)}
+  83%{filter:brightness(1.1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #intro .card{animation:none}
+  body.intro-light-flicker .ambient{animation:none}
+}
