@@ -57,7 +57,7 @@
         '<button class="room-hotspot hs-door" data-action="door" aria-label="افحص الباب"><span>الباب</span></button>'+
       '</div>'+
       '<div class="room-bottom"><div class="evidence-count"><span id="evidence-count">'+found+'</span> / 6 أدلة</div><div class="room-inventory" id="room-inventory">'+["phone","wall","drawer","tape","camera","mirror"].filter(discovered).map(id=>'<span>'+clueText[id].title+'</span>').join("")+'</div><button class="room-journal" data-action="journal">دفتر الملاحظات</button></div>'+
-      '<div class="room-modal is-hidden" id="room-modal"></div><div class="room-whisper" id="room-whisper" aria-live="polite"></div>';
+      '<div class="room-modal is-hidden" id="room-modal"></div><div class="room-whisper" id="room-whisper" aria-live="polite"></div><div class="room-breath" id="room-breath" aria-hidden="true"></div>';
       if(solved) setStatus("الباب مفتوح... بس لسه فيه حاجة ناقصة.");
       const clock = $("#room-clock",root);
       roomClockTimer = setInterval(()=>{
@@ -99,7 +99,16 @@
       }
       if(id==="tape"){ play("operator","warning",{volume:.55}); setStatus("التسجيل خلص... بس الصوت مكمل."); if(threat===1) whisper("خَبطة.",350); knocks++; }
       if(id==="camera"){ const scene=$("#apartment-scene",root); scene.classList.add("camera-glitch"); setTimeout(()=>scene.classList.remove("camera-glitch"),1800); setTimeout(()=>{if(stage==="room" && !$("#room-modal",root).classList.contains("is-hidden")) return; whisper("هو كان واقف هنا من الأول.",250);},2100); }
-      if(id==="mirror" && discovered("camera")){ setTimeout(()=>whisper("الصورة في المراية اتحركت بعدك."),500); }
+      if(id==="mirror" && discovered("camera")){
+        setTimeout(()=>whisper("الصورة في المراية اتحركت بعدك."),500);
+        setTimeout(()=>{
+          if(stage!=="room" || !$("#room-modal",root).classList.contains("is-hidden"))return;
+          const scene=$("#apartment-scene",root);if(scene)scene.classList.add("mirror-lag");
+          play("operator","doubt",{volume:.3});
+          whisper("إنت اتحركت... هو لأ.",700);
+          setTimeout(()=>scene&&scene.classList.remove("mirror-lag"),2200);
+        },1800);
+      }
       if(seen.size>=3 && !solved) setStatus("معاك أرقام كفاية. بس متستعجلش على الباب.");
       if(seen.size>=5 && threat<2){ threat=2; setTimeout(()=>{if(!$("#room-modal",root).classList.contains("is-hidden"))return;whisper("فيه حد بيجر رجلينه في الممر...");play("ambience","heartbeat",{volume:.5});setStatus("فيه حركة وراك.");},1800); }
     }
@@ -131,7 +140,41 @@
     const handleClick = event=>{
       const button=event.target.closest("[data-action]"); if(!button||!root.contains(button))return;
       const action=button.dataset.action;
-      if(action==="enter-room"){stage="room";renderRoom();play("ambience","room",{volume:.2,loop:true});setTimeout(()=>{if(stage!=="room")return;play("operator","warning",{volume:.18});whisper("استنى... فيه حد بيتحرك في الممر.",250);},5200);return;}
+      if(action==="enter-room"){
+        stage="room";renderRoom();play("ambience","room",{volume:.2,loop:true});
+        setTimeout(()=>{if(stage!=="room")return;play("operator","warning",{volume:.18});whisper("استنى... فيه حد بيتحرك في الممر.",250);},5200);
+        // A one-time silhouette appears only after the player has settled into the room.
+        setTimeout(()=>{
+          if(stage!=="room" || !root.isConnected)return;
+          const scene=$("#apartment-scene",root), shadow=$("#room-shadow",root);
+          if(!scene||!shadow)return;
+          scene.classList.add("presence-arrives");
+          play("effects","radio",{volume:.2});
+          setStatus("متتحركش... فيه حد واقف عند الباب.");
+          setTimeout(()=>{
+            if(stage!=="room")return;
+            scene.classList.remove("presence-arrives");
+            setStatus("الباب لسه مقفول.");
+            whisper("هو اختفى... ولا إنت اللي مش شايفه؟",350);
+          },3400);
+        },11500);
+        // Four knocks: the last one comes from inside the room, not the door.
+        setTimeout(()=>{
+          if(stage!=="room" || !root.isConnected)return;
+          const scene=$("#apartment-scene",root);
+          if(scene)scene.classList.add("room-knocking");
+          play("effects","door",{volume:.42});
+          whisper("واحدة... اتنين... تلاتة...",150);
+          setTimeout(()=>{
+            if(stage!=="room")return;
+            play("effects","door",{volume:.7});
+            if(scene)scene.classList.remove("room-knocking");
+            whisper("الرابعة كانت من وراك.",200);
+            setStatus("متبصش وراك.");
+          },2100);
+        },28500);
+        return;
+      }
       if(action==="inspect"){inspect(button.dataset.id);return;}
       if(action==="close"){closeModal();return;}
       if(action==="journal"){journal();return;}
