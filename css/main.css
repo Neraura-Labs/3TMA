@@ -280,3 +280,19 @@ button{font:inherit}
   }
   .room-status {line-height:1.8}
 }
+
+
+/* ATM A — grounded, slow-burn horror cues */
+.apartment-scene{transition:filter .45s,transform .45s}
+.apartment-scene:after{content:"";position:absolute;z-index:7;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 24%,#0008 100%);opacity:.75}
+.room-shadow{z-index:8;right:19%;top:19%;width:13%;height:66%;opacity:0;filter:blur(3px);transition:opacity .18s}
+.presence-head{background:#000;box-shadow:0 0 18px 8px #000}
+.apartment-scene.presence-arrives .room-shadow{opacity:.98;animation:roomPresence 3.4s ease-out both}
+@keyframes roomPresence{0%{opacity:0;transform:translateX(12px) scale(.94)}18%{opacity:1}38%{transform:translateX(0) scale(1)}72%{opacity:1}100%{opacity:.92;transform:translateX(-3px) scale(1.02)}}
+.apartment-scene.room-knocking{animation:roomKnock .16s 4}
+@keyframes roomKnock{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.apartment-scene.mirror-lag .mirror-reflection{opacity:1;background:linear-gradient(90deg,transparent 20%,#020203 38% 66%,transparent 80%);transform:translateX(5px) scaleY(1.08);filter:blur(2px)}
+.room-breath{position:fixed;z-index:11;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 65%,#b9c5d018,transparent 45%);mix-blend-mode:screen}
+.apartment-scene.presence-arrives~.room-breath{animation:breathPulse 1.8s ease-in-out 2}
+@keyframes breathPulse{0%,100%{opacity:0}50%{opacity:.65}}
+.room-whisper{z-index:14}
