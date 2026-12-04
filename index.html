@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/participant-file.css">
 </head>
 <body>
 <div class="film-grain" aria-hidden="true"></div>
@@ -45,6 +46,10 @@
       <button class="action-button is-hidden" id="continue-recording">كمّل</button>
     </div>
     <div class="bottom-warning">لا ترد على أي صوت تعرفه.</div>
+  </section>
+
+  <section id="participant" class="scene scene-participant is-hidden" aria-live="polite">
+    <div id="participant-root" class="participant-root"></div>
   </section>
 
   <section id="choice" class="scene scene-choice is-hidden" aria-live="polite">
@@ -84,6 +89,7 @@
   </section>
 </main>
 <script src="js/systems/memory-system.js" defer></script>
+<script src="js/systems/participant-file.js" defer></script>
 <script src="js/systems/audio-engine.js" defer></script>
 <script src="js/chapters/chapter-01.js" defer></script>
 <script src="js/main.js" defer></script>
