@@ -1,6 +1,6 @@
 (()=> {
   const $ = id => document.getElementById(id);
-  const scenes = ["opening","recording","choice","door","chapter"];
+  const scenes = ["opening","recording","participant","choice","door","chapter"];
   let started=false, chapterMounted=false, audioContext=null, masterGain=null;
   let doorState="waiting", timers=[];
   const schedule=(fn,delay)=>{const id=setTimeout(fn,delay);timers.push(id);return id;};
@@ -72,7 +72,13 @@
     schedule(()=>{$("transcript-second").classList.remove("is-hidden");tone(48,.7,.1,"triangle",34);},3200);
     schedule(()=>$("continue-recording").classList.remove("is-hidden"),5900);
   });
-  $("continue-recording").addEventListener("click",()=>show("choice"));
+  $("continue-recording").addEventListener("click",()=>{
+    show("participant");
+    if(window.T3TParticipantFile)window.T3TParticipantFile.render($("participant-root"));
+  });
+  $("participant-root").addEventListener("click",event=>{
+    if(event.target.closest("#open-profile"))show("choice");
+  });
   document.querySelectorAll("[data-answer]").forEach(button=>button.addEventListener("click",()=>{
     const answer=button.dataset.answer;if(window.T3TMemory)window.T3TMemory.choose("opening-reply",answer);
     resetDoor();show("door");
