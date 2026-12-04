@@ -1,0 +1,27 @@
+.scene-participant{background:radial-gradient(ellipse at 50% 38%,#211116 0,#090709 48%,#030304 100%);padding:24px;overflow:auto}
+.participant-root{width:min(100%,560px);margin:auto}
+.participant-card{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #514047;background:linear-gradient(145deg,#171316f5,#090809f7 72%);box-shadow:0 24px 100px #000, inset 0 0 55px #8b26300a}
+.participant-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);mask-image:linear-gradient(transparent,#000 30%,transparent)}
+.participant-meta,.participant-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8f8388;font:9px "Courier New",monospace;letter-spacing:.12em;direction:ltr}
+.file-seal{border:1px solid #8b263a;color:#c27b88;padding:5px 8px;font:10px "Cairo",sans-serif;letter-spacing:0;direction:rtl}
+.participant-rule{height:1px;background:linear-gradient(90deg,transparent,#75404b,transparent);margin:20px 0}
+.participant-kicker{color:#9d737d;font-size:11px}
+.participant-card h1{font-size:clamp(26px,6vw,39px);font-weight:600;margin:12px 0 4px;color:#eee5e7}
+.participant-card h1 strong{color:#c47b89;font-family:"Courier New",monospace;direction:ltr;display:inline-block}
+.participant-subtitle{color:#887d82;font-size:11px;margin:0}
+.participant-stamp{position:absolute;top:115px;left:22px;transform:rotate(-13deg);border:2px solid #a42b40;color:#b33b50;padding:6px 11px;font-size:12px;font-weight:900;opacity:.52}
+.participant-fields{margin:34px 0 24px;border-top:1px solid #ffffff16}
+.participant-fields>div{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 2px;border-bottom:1px solid #ffffff12;font-size:12px}
+.participant-fields span{color:#8e8388}
+.participant-fields b{color:#e1d7da;font-weight:600;text-align:left}
+.participant-fields b i{display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#9e263b;box-shadow:0 0 10px #b52c44}
+.participant-note{padding:16px 18px;border-right:2px solid #8f263a;background:#130c10}
+.participant-note>span{font-size:10px;color:#a77883}
+.participant-note p{font-size:19px;color:#eee0e3;margin:9px 0 0}
+.participant-footer{margin:24px 0 18px;font-size:8px}
+.participant-enter{width:100%;border:1px solid #82414e;background:linear-gradient(100deg,#260e15,#160b0f);color:#f0e6e8;padding:15px 18px;font:600 13px "Cairo",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.participant-enter:hover{background:#35131d;border-color:#bd6577}
+.participant-enter span{margin-right:8px;color:#c77c8a}
+.participant-disclaimer{text-align:center;color:#655b60;font-size:9px;margin:14px 0 0}
+@media(max-width:520px){.scene-participant{padding:14px}.participant-stamp{top:105px;left:14px;font-size:10px}.participant-fields>div{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.participant-card:before{display:none}}
