@@ -14,7 +14,7 @@
     root.__chapterAbort = controller;
     const memory = window.T3TMemory;
     const audio = window.T3TAudio;
-    let stage = "briefing", active = "", knocks = 0, threat = 0, solved = !!memory.get().flags.chapter01_solved;
+    let stage = "briefing", active = "", knocks = 0, threat = 0, solved = !!memory.get().flags.chapter01_solved, roomClockTimer = null, roomStartedAt = 0;
     const seen = new Set(memory.get().clues);
     const discovered = id => seen.has(id);
     const saveClue = id => { seen.add(id); memory.clue(id); memory.flag("chapter01_seen_"+id); };
@@ -30,6 +30,8 @@
       root.innerHTML = '<div class="chapter-kicker">CHAPTER 01 / THE APARTMENT</div><div class="chapter-intro"><div class="intro-noise"></div><div class="intro-time">03:21 AM · تسجيل مستمر</div><h1>الشقة رقم 13</h1><p>الباب اتفتح... بس مفيش حد وراه.</p><p class="intro-small">صوت الـ Operator اختفى. موبايلك فقد الشبكة. وفي آخر الممر باب تاني مفتوح على أوضة ضلمة.</p><button class="room-primary" data-action="enter-room">ادخل الأوضة</button><div class="intro-foot">مفيش خريطة. مفيش حد هينقذك.</div></div>';
     }
     function renderRoom(){
+      if(roomClockTimer) clearInterval(roomClockTimer);
+      roomStartedAt = Date.now();
       const found = ["phone","wall","drawer","tape","camera","mirror"].filter(discovered).length;
       root.innerHTML = '<div class="room-topline"><span>الشقة 13 / غرفة المعيشة</span><span class="room-clock" id="room-clock">03:21:08</span></div>'+
       '<div class="room-status"><i></i><span id="room-status-text">دوس على العلامات اللي فوق الحاجات في الأوضة وافحصها واحدة واحدة.</span></div>'+
@@ -57,6 +59,16 @@
       '<div class="room-bottom"><div class="evidence-count"><span id="evidence-count">'+found+'</span> / 6 أدلة</div><div class="room-inventory" id="room-inventory">'+["phone","wall","drawer","tape","camera","mirror"].filter(discovered).map(id=>'<span>'+clueText[id].title+'</span>').join("")+'</div><button class="room-journal" data-action="journal">دفتر الملاحظات</button></div>'+
       '<div class="room-modal is-hidden" id="room-modal"></div><div class="room-whisper" id="room-whisper" aria-live="polite"></div>';
       if(solved) setStatus("الباب مفتوح... بس لسه فيه حاجة ناقصة.");
+      const clock = $("#room-clock",root);
+      roomClockTimer = setInterval(()=>{
+        if(!clock || !root.isConnected) { clearInterval(roomClockTimer); roomClockTimer=null; return; }
+        const elapsed = Math.floor((Date.now()-roomStartedAt)/1000);
+        const total = (3*3600)+(21*60)+8+elapsed;
+        const hh=String(Math.floor(total/3600)%24).padStart(2,"0");
+        const mm=String(Math.floor(total%3600/60)).padStart(2,"0");
+        const ss=String(total%60).padStart(2,"0");
+        clock.textContent=hh+":"+mm+":"+ss;
+      },1000);
     }
     function setStatus(message){ const el=$("#room-status-text",root); if(el) el.textContent=message; }
     function whisper(message,delay=0){
@@ -82,8 +94,12 @@
         threat=1; extra='<p class="room-danger">... خَبطة واحدة جت من وراك.</p>';
       }
       modal(item.title,body,'<button class="room-primary" data-action="close">رجوع</button>'+extra);
-      if(id==="tape"){ play("operator","warning",{volume:.55}); setStatus("التسجيل خلص... بس الصوت مكمل."); if(threat===1) whisper("خَبطة.",350); }
-      if(id==="camera"){ const scene=$("#apartment-scene",root); scene.classList.add("camera-glitch"); setTimeout(()=>scene.classList.remove("camera-glitch"),1800); }
+      if(id==="phone"){
+        setStatus("المكالمة مسجلة... رغم إن الخط مفصول.");
+        setTimeout(()=>{ if(stage==="room" && active==="phone" && $("#room-modal",root).classList.contains("is-hidden")) whisper("إنت سمعتني... صح؟",150); },1600);
+      }
+      if(id==="tape"){ play("operator","warning",{volume:.55}); setStatus("التسجيل خلص... بس الصوت مكمل."); if(threat===1) whisper("خَبطة.",350); knocks++; }
+      if(id==="camera"){ const scene=$("#apartment-scene",root); scene.classList.add("camera-glitch"); setTimeout(()=>scene.classList.remove("camera-glitch"),1800); setTimeout(()=>{if(stage==="room" && !$("#room-modal",root).classList.contains("is-hidden")) return; whisper("هو كان واقف هنا من الأول.",250);},2100); }
       if(id==="mirror" && discovered("camera")){ setTimeout(()=>whisper("الصورة في المراية اتحركت بعدك."),500); }
       if(seen.size>=3 && !solved) setStatus("معاك أرقام كفاية. بس متستعجلش على الباب.");
       if(seen.size>=5 && threat<2){ threat=2; setTimeout(()=>{if(!$("#room-modal",root).classList.contains("is-hidden"))return;whisper("فيه حد بيجر رجلينه في الممر...");play("ambience","heartbeat",{volume:.5});setStatus("فيه حركة وراك.");},1800); }
@@ -108,13 +124,15 @@
       const entered=choices.find(x=>x.id==="chapter01-final")?.value==="cross";
       memory.flag("chapter01_complete");
       memory.choose("chapter01-ending",entered?"THE_LOOP":"THE_SILENCE");
+      if(memory.updateProfile) memory.updateProfile({status: entered ? "إعادة احتجاز" : "اتصال منقطع", lastSeenChapter: 1});
+      if(roomClockTimer){clearInterval(roomClockTimer);roomClockTimer=null;}
       root.innerHTML='<div class="chapter-kicker">CHAPTER 01 / END OF FIRST CONTACT</div><div class="chapter-ending"><div class="ending-mark">13</div><p class="ending-label">تم حفظ التقدم</p><h1>'+(entered?"إنت رجعت لنفس المكان.":"الباب اتقفل... من الناحيتين.")+'</h1><p>'+(entered?"الأوضة اللي دخلتها هي نفس الأوضة. نفس المكتب. نفس التسجيل. بس المرة دي... فيه حد قاعد على الكرسي ووشه للحيطة.":"سمعت صوتك من جوه بيقول: «متفتحش لحد... حتى لو كان إنت». وبعدها النور طفى.")+'</p><div class="ending-divider"></div><p class="ending-small">الفصل الأول — انتهى الاتصال</p><button class="room-primary" data-action="finish">إنهاء الفصل</button></div>';
       play("operator","doubt",{volume:.7});
     }
     const handleClick = event=>{
       const button=event.target.closest("[data-action]"); if(!button||!root.contains(button))return;
       const action=button.dataset.action;
-      if(action==="enter-room"){stage="room";renderRoom();play("ambience","room",{volume:.2,loop:true});return;}
+      if(action==="enter-room"){stage="room";renderRoom();play("ambience","room",{volume:.2,loop:true});setTimeout(()=>{if(stage!=="room")return;play("operator","warning",{volume:.18});whisper("استنى... فيه حد بيتحرك في الممر.",250);},5200);return;}
       if(action==="inspect"){inspect(button.dataset.id);return;}
       if(action==="close"){closeModal();return;}
       if(action==="journal"){journal();return;}
@@ -138,6 +156,7 @@
         input.value="";input.focus();play("operator","warning",{volume:.25});
       }
     };
+    controller.signal.addEventListener("abort",()=>{if(roomClockTimer){clearInterval(roomClockTimer);roomClockTimer=null;} try{audio&&audio.stop("ambience","room");}catch{}},{once:true});
     root.addEventListener("click",handleClick,{signal:controller.signal});
     root.addEventListener("submit",handleSubmit,{signal:controller.signal});
     if(memory.hasClue("wall")&&memory.hasClue("drawer")&&memory.hasClue("tape")) solved=!!memory.get().flags.chapter01_solved;
