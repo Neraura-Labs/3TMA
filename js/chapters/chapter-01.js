@@ -25,7 +25,7 @@
       layer.classList.remove("is-hidden");
       layer.querySelector(".modal-close").focus();
     };
-    const closeModal = () => { $("#room-modal",root).classList.add("is-hidden"); active=""; };
+    const closeModal = () => { $("#room-modal",root).classList.add("is-hidden"); const closedItem=active; active=""; if(closedItem==="phone" && stage==="room") setTimeout(()=>whisper("إنت سمعتني... صح؟",150),650); };
     function renderBriefing(){
       root.innerHTML = '<div class="chapter-kicker">CHAPTER 01 / THE APARTMENT</div><div class="chapter-intro"><div class="intro-noise"></div><div class="intro-time">03:21 AM · تسجيل مستمر</div><h1>الشقة رقم 13</h1><p>الباب اتفتح... بس مفيش حد وراه.</p><p class="intro-small">صوت الـ Operator اختفى. موبايلك فقد الشبكة. وفي آخر الممر باب تاني مفتوح على أوضة ضلمة.</p><button class="room-primary" data-action="enter-room">ادخل الأوضة</button><div class="intro-foot">مفيش خريطة. مفيش حد هينقذك.</div></div>';
     }
@@ -96,7 +96,6 @@
       modal(item.title,body,'<button class="room-primary" data-action="close">رجوع</button>'+extra);
       if(id==="phone"){
         setStatus("المكالمة مسجلة... رغم إن الخط مفصول.");
-        setTimeout(()=>{ if(stage==="room" && active==="phone" && $("#room-modal",root).classList.contains("is-hidden")) whisper("إنت سمعتني... صح؟",150); },1600);
       }
       if(id==="tape"){ play("operator","warning",{volume:.55}); setStatus("التسجيل خلص... بس الصوت مكمل."); if(threat===1) whisper("خَبطة.",350); knocks++; }
       if(id==="camera"){ const scene=$("#apartment-scene",root); scene.classList.add("camera-glitch"); setTimeout(()=>scene.classList.remove("camera-glitch"),1800); setTimeout(()=>{if(stage==="room" && !$("#room-modal",root).classList.contains("is-hidden")) return; whisper("هو كان واقف هنا من الأول.",250);},2100); }
