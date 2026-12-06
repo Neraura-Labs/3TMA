@@ -1,6 +1,6 @@
 # 3TMA — Real recorded audio pack
 
-The game must not synthesize sound effects or use generated voices. The current sound engine plays recordings from Wikimedia Commons directly; it does not fabricate substitute sounds when a track is unavailable.
+The game must not synthesize sound effects or use generated voices. All currently wired effects below are original field recordings / real-world recordings, streamed from their Wikimedia Commons file pages through the Commons redirect endpoint.
 
 ## Recorded effects currently wired
 
@@ -8,15 +8,24 @@ The game must not synthesize sound effects or use generated voices. The current 
 |---|---|---|---|
 | Door handle / creak | [Door handle creaking.ogg](https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg) | stephan | Public domain |
 | Door knocks | [Knocking on wood or door.ogg](https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg) | stephan | Public domain |
-| Radio interference | [UVB-76.ogg](https://commons.wikimedia.org/wiki/File:UVB-76.ogg) | Mysid | Public domain |
+| Radio transmission | [UVB-76.ogg](https://commons.wikimedia.org/wiki/File:UVB-76.ogg) | Mysid | Public domain |
 | Concrete footsteps | [Concrete Steps 2.ogg](https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg) | Pwaivers | CC BY-SA 3.0 |
 | Human heartbeat | [Heartbeat.ogg](https://commons.wikimedia.org/wiki/File:Heartbeat.ogg) | HerbertBoland | CC BY 3.0 |
 
-The game streams these original recordings from Wikimedia Commons. An internet connection is required for playback. If a source is unavailable, that event remains silent rather than falling back to generated audio.
+Attribution / license links:
+- Pwaivers — [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- HerbertBoland — [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- The remaining recordings are released to the public domain by their authors.
+
+The game streams these recordings from Wikimedia Commons. An internet connection is required for playback. If a source is unavailable, that event remains silent rather than falling back to generated audio.
+
+## Intentionally silent until real recordings exist
+
+- Room-tone ambience: pending a suitable licensed real room recording.
+- Discovery / clue pickup cue: intentionally silent until a suitable real recording is selected.
+- Operator dialogue: pending a real Egyptian Arabic performer. No text-to-speech, AI voice, synthesized voice, or placeholder recording is allowed.
 
 ## Human voice pack — pending recording
-
-The Operator is intentionally silent until a real Egyptian Arabic performer records the lines below. No text-to-speech, AI voice, or synthesized speech is allowed.
 
 Record one clean, dry WAV or high-quality MP3 per line, using the same performer and vocal identity throughout:
 
