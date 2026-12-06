@@ -123,3 +123,52 @@ If any required permission is unclear, mark the asset **HOLD — DO NOT SHIP** u
 - Mixkit: optional candidate source; individual files and licence terms still need verification.
 - Egyptian Arabic Operator recordings: pending human performer recording.
 - No new audio files are included by this catalog commit.
+
+
+## First-wave candidate shortlist
+
+These are specific source entries identified from the publishers' own pages/track list. They are **candidates, not yet approved in-game assets**: listen to the full WAV after download, reject anything that sounds synthetic or unsuitable, and record the download date and licence version before integration.
+
+### Alesia-Davina — human-performed horror recordings
+
+The publisher states that every file is recorded, performed, and produced by Alesia-Davina, with no AI-generated audio or voice cloning. The library offers WAV at 44.1 kHz / 16-bit. Its licence allows commercial game use and shipping audio inside the finished game, but forbids redistributing the audio files as a library/pack and forbids AI training or voice cloning.
+
+| Candidate | Duration | Intended use | Source |
+| --- | ---: | --- | --- |
+| Agitated Ghost Breath Sound Effect — Sharp Eerie Inhale | 0:17 | Presence close behind the participant; short proximity event | https://alesiadavina.com/category/ghostly-breaths/ |
+| Deep Ghostly Breath Sound Effect Female Ghost Audio | 0:17 | Distant breath response in a quiet room | https://alesiadavina.com/category/ghostly-breaths/ |
+| Ghostly Exhalations at Intervals — Female Ghost Breath SFX | 0:15 | Sparse breath pattern behind a door | https://alesiadavina.com/category/ghostly-breaths/ |
+| Ghostly Breath Sound Effect, Slowly Building Breath | 0:12 | Gradual tension rise before a story reveal | https://alesiadavina.com/category/ghostly-breaths/ |
+| Beast Breathing — Dark Monster Ambience SFX | 0:39 | Low-level nonverbal entity presence; use sparingly | https://alesiadavina.com/sound/beast-breathing-dark-monster-ambience-sfx/ |
+| Agitated Female Ghost Wail — Paranormal Sound Effect | 0:05 | One-shot apparition reveal; not a constant ambience | https://alesiadavina.com/sound/agitated-female-ghost-wail-paranormal-sound-effect/ |
+
+**Important:** the beast-breathing entry is described by its publisher as a processed monster sound. It is human-made/produced, but it is not a raw field recording. Keep it separate from the raw-Foley collection and use only if its sound matches the game's grounded audio direction.
+
+Licence: https://alesiadavina.com/license/
+
+### Sonniss GDC 2026 — Foley and horror-oriented candidates
+
+The official 2026 track list identifies these exact sample filenames and their source libraries. These are professionally produced library assets; inspect the files and descriptions before deciding whether each is raw Foley or designed/processed sound.
+
+| Candidate filename | Library | Suggested role | Source library |
+| --- | --- | --- | --- |
+| `PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav` | Antique Books | Handling a discovered note/book | https://sonniss.com/sound-effects/antique-books/ |
+| `METLMvmt_Tinkering Antique Lock_344 Audio_Antique Small Metals.wav` | Antique Small Metals | Close-up lock/ritual object Foley | https://sonniss.com/sound-effects/antique-small-metals/ |
+| `COMTelph_Antique Telephone Pick Up & Drop Ear Piece_344 Audio_Antiques - Telephone_05.wav` | Antique Telephone | Receiver movement in the apartment | https://sonniss.com/sound-effects/antique-telephone/ |
+| `WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav` | Haunting Ambiences Vol. 3 | Heavy wooden impact / door event | https://sonniss.com/sound-effects/haunting-ambiences-vol-3/ |
+| `METLImpt_Metal Bangs, Metal Hits, Banging On Doors_344 Audio_Haunting Ambiences Vol 3.wav` | Haunting Ambiences Vol. 3 | Metal/door impact layer | https://sonniss.com/sound-effects/haunting-ambiences-vol-3/ |
+| `FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav` | Haunting Ambiences Vol. 5 | Ritual/fire texture, only if natural-sounding | https://sonniss.com/sound-effects/haunting-ambiences-vol-5/ |
+| `HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav` | Haunting Ambiences Vol. 5 | Breathing/respiration layer; audition for artificial design | https://sonniss.com/sound-effects/haunting-ambiences-vol-5/ |
+| `AMBSubn_Electricity Hum, Lightbulb, Coil Pickup 01_344 Audio_East Coast America.wav` | East Coast America Vol. 1 | Electrical room tone / failing light | https://sonniss.com/sound-effects/east-coast-america-vol-1/ |
+
+Official bundle track list: https://docs.google.com/spreadsheets/d/1MkoGwA6FfgNXhye9wLnY0gNLvjEp4H2iYXM1YxMI6Qs/edit?usp=sharing
+
+Official bundle page and licence: https://gdc.sonniss.com/
+
+## Acquisition status — first wave
+
+- [ ] Download candidate WAVs from the source pages/bundles.
+- [ ] Listen to every complete file; confirm recording character and reject synthetic/design-heavy items where they violate the brief.
+- [ ] Save the applicable licence and download date in the private manifest.
+- [ ] Keep source archives and raw WAVs outside this public Git repository.
+- [ ] Only after approval, create optimized derivatives and map them to chapter events.
