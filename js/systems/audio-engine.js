@@ -1,13 +1,14 @@
 (()=> {
+  const commons = name => "https://commons.wikimedia.org/wiki/Special:Redirect/file/" + encodeURIComponent(name);
   const sources = {
     effects: {
-      door: "https://upload.wikimedia.org/wikipedia/commons/7/74/Door_handle_creaking.ogg",
-      knock: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Knocking_on_wood_or_door.ogg",
-      radio: "https://upload.wikimedia.org/wikipedia/commons/2/26/UVB-76.ogg",
-      footsteps: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Concrete_Steps_2.ogg"
+      door: commons("Door handle creaking.ogg"),
+      knock: commons("Knocking on wood or door.ogg"),
+      radio: commons("UVB-76.ogg"),
+      footsteps: commons("Concrete Steps 2.ogg")
     },
     ambience: {
-      heartbeat: "https://upload.wikimedia.org/wikipedia/commons/7/75/Heartbeat.ogg"
+      heartbeat: commons("Heartbeat.ogg")
     }
   };
   const active = new Map();
@@ -33,16 +34,13 @@
     if (Number.isFinite(options.playbackRate)) audio.playbackRate = options.playbackRate;
     active.set(key, audio);
 
-    audio.addEventListener("ended", () => {
+    const clear = () => {
       if (active.get(key) === audio) active.delete(key);
-    }, { once: true });
-    audio.addEventListener("error", () => {
-      if (active.get(key) === audio) active.delete(key);
-    }, { once: true });
+    };
+    audio.addEventListener("ended", clear, { once: true });
+    audio.addEventListener("error", clear, { once: true });
 
-    audio.play().catch(() => {
-      if (active.get(key) === audio) active.delete(key);
-    });
+    audio.play().catch(clear);
     return true;
   }
 
