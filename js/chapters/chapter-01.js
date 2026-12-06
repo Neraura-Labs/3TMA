@@ -84,7 +84,6 @@
         const count=$("#evidence-count",root); if(count) count.textContent=seen.size;
         const inv=$("#room-inventory",root); if(inv) inv.insertAdjacentHTML("beforeend","<span>"+item.title+"</span>");
         const spot=$('[data-id="'+id+'"]',root); if(spot) spot.classList.add("found");
-        play("effects","discovery",{volume:.35});
       }
       let body=item.body;
       if(item.digit) body+='<p class="clue-digit">'+item.digit+'</p>';
@@ -141,7 +140,7 @@
       const button=event.target.closest("[data-action]"); if(!button||!root.contains(button))return;
       const action=button.dataset.action;
       if(action==="enter-room"){
-        stage="room";renderRoom();play("ambience","room",{volume:.2,loop:true});
+        stage="room";renderRoom();
         setTimeout(()=>{if(stage!=="room")return;play("operator","warning",{volume:.18});whisper("استنى... فيه حد بيتحرك في الممر.",250);},5200);
         // A one-time silhouette appears only after the player has settled into the room.
         setTimeout(()=>{
