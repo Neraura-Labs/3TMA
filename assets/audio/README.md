@@ -1,41 +1,51 @@
-# 3TMA Audio Pack — Voice direction
+# 3TMA — Real recorded audio pack
 
-The first playable chapter is wired to these local files. Add the final recordings here when they are produced.
+The game must not synthesize sound effects or use generated voices. All currently wired effects below are original field recordings / real-world recordings, streamed from their Wikimedia Commons file pages through the Commons redirect endpoint.
 
-## Operator — Egyptian Arabic male whisper
+## Recorded effects currently wired
 
-Record one clean, dry WAV or high-quality MP3 per line. Keep the same performer and vocal identity across all five files. Performance should sound intimate and natural, not theatrical or robotic. Leave the pauses written into the script; do not add music under the dialogue.
+| Game event | Recording | Creator | License |
+|---|---|---|---|
+| Door handle / creak | [Door handle creaking.ogg](https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg) | stephan | Public domain |
+| Door knocks | [Knocking on wood or door.ogg](https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg) | stephan | Public domain |
+| Radio transmission | [UVB-76.ogg](https://commons.wikimedia.org/wiki/File:UVB-76.ogg) | Mysid | Public domain |
+| Concrete footsteps | [Concrete Steps 2.ogg](https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg) | Pwaivers | CC BY-SA 3.0 |
+| Human heartbeat | [Heartbeat.ogg](https://commons.wikimedia.org/wiki/File:Heartbeat.ogg) | HerbertBoland | CC BY 3.0 |
+
+Attribution / license links:
+- Pwaivers — [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- HerbertBoland — [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- The remaining recordings are released to the public domain by their authors.
+
+The game streams these recordings from Wikimedia Commons. An internet connection is required for playback. If a source is unavailable, that event remains silent rather than falling back to generated audio.
+
+## Intentionally silent until real recordings exist
+
+- Room-tone ambience: pending a suitable licensed real room recording.
+- Discovery / clue pickup cue: intentionally silent until a suitable real recording is selected.
+- Operator dialogue: pending a real Egyptian Arabic performer. No text-to-speech, AI voice, synthesized voice, or placeholder recording is allowed.
+
+## Human voice pack — pending recording
+
+Record one clean, dry WAV or high-quality MP3 per line, using the same performer and vocal identity throughout:
 
 - `operator/01-contact.mp3`
-  "ألو... سامعني؟"
-  "متقلقش. أنا معاك... بس اسمعني كويس."
-
+  - "ألو... سامعني؟"
+  - "متقلقش. أنا معاك... بس اسمعني كويس."
 - `operator/02-warning.mp3`
-  "بص... عايزك تركز معايا."
-  "لو سمعت حد بينادي عليك... متردش."
-
+  - "بص... عايزك تركز معايا."
+  - "لو سمعت حد بينادي عليك... متردش."
 - `operator/03-doubt.mp3`
-  "إنت فتحت الباب؟"
-  "أنا... أنا مقولتكش تفتحه."
-  "فيه حد كان واقف وراك؟"
-
+  - "إنت فتحت الباب؟"
+  - "أنا... أنا مقولتكش تفتحه."
+  - "فيه حد كان واقف وراك؟"
 - `operator/04-broken.mp3`
-  "أنا مقولتش الكلام ده..."
-  "متصدقش اللي سمعته."
-  "فيه حد تاني معانا."
-
+  - "أنا مقولتش الكلام ده..."
+  - "متصدقش اللي سمعته."
+  - "فيه حد تاني معانا."
 - `operator/05-final-warning.mp3`
-  "اسمعني..."
-  "لو سمعت صوتي تاني... متفتحش."
-  "أنا مش هكون اللي بيكلمك."
+  - "اسمعني..."
+  - "لو سمعت صوتي تاني... متفتحش."
+  - "أنا مش هكون اللي بيكلمك."
 
-## Ambience and effects
-
-Optional local files:
-- `ambience/room-tone.mp3`
-- `ambience/heartbeat.mp3`
-- `effects/radio-static.mp3`
-- `effects/door-open.mp3`
-- `effects/clue-found.mp3`
-
-Do not commit empty or placeholder audio files. The game safely skips a missing optional track. Keep dialogue intelligible and effects comfortably below speech level.
+Do not add empty or placeholder audio files. Keep dialogue intelligible and effects comfortably below speech level.
