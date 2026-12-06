@@ -97,7 +97,7 @@
       if(id==="phone"){
         setStatus("المكالمة مسجلة... رغم إن الخط مفصول.");
       }
-      if(id==="tape"){ play("operator","warning",{volume:.55}); setStatus("التسجيل خلص... بس الصوت مكمل."); if(threat===1) whisper("خَبطة.",350); knocks++; }
+      if(id==="tape"){ play("effects","radio",{volume:.38}); setStatus("التسجيل خلص... بس الصوت مكمل."); if(threat===1) whisper("خَبطة.",350); knocks++; }
       if(id==="camera"){ const scene=$("#apartment-scene",root); scene.classList.add("camera-glitch"); setTimeout(()=>scene.classList.remove("camera-glitch"),1800); setTimeout(()=>{if(stage==="room" && !$("#room-modal",root).classList.contains("is-hidden")) return; whisper("هو كان واقف هنا من الأول.",250);},2100); }
       if(id==="mirror" && discovered("camera")){
         setTimeout(()=>whisper("الصورة في المراية اتحركت بعدك."),500);
@@ -163,11 +163,11 @@
           if(stage!=="room" || !root.isConnected)return;
           const scene=$("#apartment-scene",root);
           if(scene)scene.classList.add("room-knocking");
-          play("effects","door",{volume:.42});
+          play("effects","knock",{volume:.48});
           whisper("واحدة... اتنين... تلاتة...",150);
           setTimeout(()=>{
             if(stage!=="room")return;
-            play("effects","door",{volume:.7});
+            play("effects","knock",{volume:.72});
             if(scene)scene.classList.remove("room-knocking");
             whisper("الرابعة كانت من وراك.",200);
             setStatus("متبصش وراك.");
